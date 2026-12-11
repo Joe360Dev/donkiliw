@@ -146,29 +146,28 @@ class _HomePageState extends State<HomePage>
           ),
         ),
         SizedBox(height: defaultSize * .1),
-        SizedBox(
-          height: (defaultSize * 19.5) * 1.4,
-          child: GridView.count(
-            crossAxisCount: 2,
-            physics: NeverScrollableScrollPhysics(),
-            mainAxisSpacing: defaultSize * .8,
-            crossAxisSpacing: defaultSize * .8,
-            padding: EdgeInsets.symmetric(
-              horizontal: defaultSize * .75,
-              vertical: defaultSize * .5,
-            ),
-            childAspectRatio: 2 / 1.95,
-            children: List.generate(
-              hymnBooks.length,
-              (index) {
-                final hymnBook = hymnBooks[index];
-                return HymnBookTile(
-                  hymnBookId: hymnBook.id!,
-                  title: hymnBook.name,
-                  coverImagePath: hymnBook.coverImagePath,
-                );
-              },
-            ),
+        // Grows with the number of books instead of a fixed 3-row height.
+        GridView.count(
+          crossAxisCount: 2,
+          shrinkWrap: true,
+          physics: NeverScrollableScrollPhysics(),
+          mainAxisSpacing: defaultSize * .8,
+          crossAxisSpacing: defaultSize * .8,
+          padding: EdgeInsets.symmetric(
+            horizontal: defaultSize * .75,
+            vertical: defaultSize * .5,
+          ),
+          childAspectRatio: 2 / 1.95,
+          children: List.generate(
+            hymnBooks.length,
+            (index) {
+              final hymnBook = hymnBooks[index];
+              return HymnBookTile(
+                hymnBookId: hymnBook.id!,
+                title: hymnBook.name,
+                coverImagePath: hymnBook.coverImagePath,
+              );
+            },
           ),
         ),
       ],

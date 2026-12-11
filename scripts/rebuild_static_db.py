@@ -38,6 +38,11 @@ HYMN_BOOKS = [
         'file': 'nii_dɔn_kana_dagi.json',
         'language': 'Dogon',
     },
+    {
+        'name': 'Lee Den',
+        'file': 'lee_den.json',
+        'language': 'Bomu',
+    },
 ]
 
 # Themes from thematics.dart
@@ -187,7 +192,8 @@ def rebuild_db():
                 if 'autrepassage' in raw_section:
                     other_reference = raw_section['autrepassage']
                     continue
-                if 'titre' in raw_section:
+                if 'titre' in raw_section and hymn_title == "Untitled":
+                    # First title is the hymn's; later ones head its parts.
                     hymn_title = raw_section['titre']
                 sections.append(raw_section)
 
