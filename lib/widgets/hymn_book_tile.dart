@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:donkiliw/pages/hymn_book_page.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 
 class HymnBookTile extends StatefulWidget {
   const HymnBookTile({
@@ -23,14 +23,13 @@ class HymnBookTile extends StatefulWidget {
 class _HymnBookTileState extends State<HymnBookTile> {
   @override
   Widget build(BuildContext context) {
-    final defaultSize = SizeConfig.defaultSize;
     final textTheme = Theme.of(context).textTheme;
     final colorScheme = Theme.of(context).colorScheme;
 
     return Material(
       elevation: 2,
       borderRadius: BorderRadius.circular(
-        defaultSize * .5,
+        context.radius(2.5),
       ),
       child: InkWell(
         onTap: () {
@@ -45,15 +44,15 @@ class _HymnBookTileState extends State<HymnBookTile> {
         child: GridTile(
           footer: Container(
             width: double.infinity,
-            padding: EdgeInsets.all(defaultSize * .2),
+            padding: EdgeInsets.all(context.space(1)),
             decoration: BoxDecoration(
               color: colorScheme.onSurface.withAlpha(200),
               borderRadius: BorderRadius.only(
-                bottomLeft: Radius.circular(defaultSize * .5),
-                bottomRight: Radius.circular(defaultSize * .5),
+                bottomLeft: Radius.circular(context.radius(2.5)),
+                bottomRight: Radius.circular(context.radius(2.5)),
               ),
             ),
-            height: defaultSize * 2,
+            height: context.space(10),
             alignment: Alignment.centerLeft,
             child: Text(
               widget.title,
@@ -62,7 +61,7 @@ class _HymnBookTileState extends State<HymnBookTile> {
               overflow: TextOverflow.ellipsis,
               style: textTheme.titleMedium!.copyWith(
                 color: colorScheme.surfaceBright,
-                fontSize: defaultSize * .7,
+                fontSize: context.font(13.3),
                 fontWeight: FontWeight.bold,
                 height: 1.1,
               ),
@@ -74,7 +73,7 @@ class _HymnBookTileState extends State<HymnBookTile> {
                 image: AssetImage(widget.coverImagePath),
                 fit: BoxFit.fill,
               ),
-              borderRadius: BorderRadius.circular(defaultSize * .5),
+              borderRadius: BorderRadius.circular(context.radius(2.5)),
             ),
           ),
         ),

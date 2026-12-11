@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:donkiliw/models/hymn.dart';
 import 'package:donkiliw/pages/hymn_page.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 
 class HymnTile extends StatelessWidget {
   const HymnTile({
@@ -15,8 +15,6 @@ class HymnTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    SizeConfig.init(context);
-    final defaultSize = SizeConfig.defaultSize;
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final textTheme = theme.textTheme;
@@ -33,10 +31,10 @@ class HymnTile extends StatelessWidget {
           },
         );
       },
-      horizontalTitleGap: defaultSize * .5,
+      horizontalTitleGap: context.space(2.5),
       leading: SizedBox(
-        height: defaultSize * 2,
-        width: defaultSize * 2.5,
+        height: context.space(10),
+        width: context.space(12.5),
         child: OutlinedButton(
           onPressed: () {
             Navigator.of(context).pushNamed(
@@ -51,11 +49,11 @@ class HymnTile extends StatelessWidget {
           },
           style: OutlinedButton.styleFrom(
             padding: EdgeInsets.all(
-              defaultSize * .25,
+              context.space(1.25),
             ),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(
-                defaultSize * .15,
+                context.radius(0.75),
               ),
             ),
           ),

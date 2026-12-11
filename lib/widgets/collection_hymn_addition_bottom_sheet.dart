@@ -5,7 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:donkiliw/models/hymn.dart';
 import 'package:donkiliw/models/hymn_collection.dart';
 import 'package:donkiliw/utils/database_helper.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 import 'package:donkiliw/widgets/dismissible_keyboard.dart';
 import 'package:donkiliw/widgets/future_builder_wrapper.dart';
 import 'package:toastification/toastification.dart';
@@ -92,7 +92,6 @@ class _CollectionHymnAdditionBottomSheetState
       );
     }
     if (mounted) {
-      final defaultSize = SizeConfig.defaultSize;
       final colorScheme = Theme.of(context).colorScheme;
       final textTheme = Theme.of(context).textTheme;
 
@@ -110,7 +109,7 @@ class _CollectionHymnAdditionBottomSheetState
           ),
           style: textTheme.titleMedium!.copyWith(
             color: colorScheme.surface,
-            fontSize: defaultSize * .85,
+            fontSize: context.font(16.15),
             fontWeight: FontWeight.w500,
           ),
           overflow: TextOverflow.ellipsis,
@@ -134,12 +133,11 @@ class _CollectionHymnAdditionBottomSheetState
 
   Widget _buildHeader(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final defaultSize = SizeConfig.defaultSize;
     final colorScheme = Theme.of(context).colorScheme;
     return Padding(
       padding: EdgeInsets.symmetric(
-        vertical: defaultSize * .5,
-        horizontal: defaultSize * .75,
+        vertical: context.space(2.5),
+        horizontal: context.space(3.75),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -147,7 +145,7 @@ class _CollectionHymnAdditionBottomSheetState
           Text(
             l10n.addHymns,
             style: GoogleFonts.notoSans(
-              fontSize: defaultSize * 0.9,
+              fontSize: context.font(17.1),
               fontWeight: FontWeight.w600,
               color: colorScheme.onSurface,
             ),
@@ -164,14 +162,13 @@ class _CollectionHymnAdditionBottomSheetState
 
   Widget _buildSearchBar(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final defaultSize = SizeConfig.defaultSize;
     final colorScheme = Theme.of(context).colorScheme;
     return Padding(
-      padding: EdgeInsets.all(defaultSize * 0.5),
+      padding: EdgeInsets.all(context.space(2.5)),
       child: TextField(
         controller: _searchController,
         style: GoogleFonts.notoSans(
-          fontSize: defaultSize * 0.75,
+          fontSize: context.font(14.25),
           fontWeight: FontWeight.w500,
           color: colorScheme.onSurface,
         ),
@@ -179,25 +176,25 @@ class _CollectionHymnAdditionBottomSheetState
           filled: true,
           fillColor: colorScheme.surfaceContainerHigh,
           contentPadding: EdgeInsets.symmetric(
-            horizontal: defaultSize,
-            vertical: defaultSize * 0.5,
+            horizontal: context.space(5),
+            vertical: context.space(2.5),
           ),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(
-              defaultSize * 0.5,
+              context.radius(2.5),
             ),
             borderSide: BorderSide.none,
           ),
           hintText: l10n.searchAnHymn,
           hintStyle: GoogleFonts.notoSans(
-            fontSize: defaultSize * 0.75,
+            fontSize: context.font(14.25),
             fontWeight: FontWeight.w500,
             color: colorScheme.onSurfaceVariant,
           ),
           suffixIcon: Icon(
             Icons.search,
             color: colorScheme.onSurface.withAlpha(200),
-            size: defaultSize,
+            size: context.icon(5),
           ),
         ),
       ),
@@ -206,7 +203,6 @@ class _CollectionHymnAdditionBottomSheetState
 
   Widget _buildHymnList(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final defaultSize = SizeConfig.defaultSize;
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
@@ -221,12 +217,12 @@ class _CollectionHymnAdditionBottomSheetState
         if (noResult) {
           return Padding(
             padding: EdgeInsets.only(
-              top: defaultSize,
+              top: context.space(5),
             ),
             child: Text(
               l10n.noHymnFound,
               style: textTheme.titleMedium!.copyWith(
-                fontSize: defaultSize * .75,
+                fontSize: context.font(14.25),
                 fontWeight: FontWeight.bold,
                 color: colorScheme.primary,
               ),
@@ -244,12 +240,12 @@ class _CollectionHymnAdditionBottomSheetState
                 if (hymns != null && hymns.isNotEmpty)
                   Padding(
                     padding: EdgeInsets.only(
-                      bottom: defaultSize * .25,
+                      bottom: context.space(1.25),
                     ),
                     child: Text(
                       bookName,
                       style: textTheme.titleMedium!.copyWith(
-                        fontSize: defaultSize * .75,
+                        fontSize: context.font(14.25),
                         fontWeight: FontWeight.bold,
                         color: colorScheme.primary,
                       ),
@@ -261,14 +257,14 @@ class _CollectionHymnAdditionBottomSheetState
                       final isSelected = _selectedHymnIds.contains(hymn.id);
                       return ListTile(
                         leading: CircleAvatar(
-                          radius: defaultSize * 0.6,
+                          radius: context.space(3),
                           backgroundColor: isSelected
                               ? colorScheme.primary
                               : colorScheme.surfaceContainerHigh,
                           child: Text(
                             '${hymn.number}',
                             style: GoogleFonts.notoSans(
-                              fontSize: defaultSize * 0.6,
+                              fontSize: context.font(11.4),
                               fontWeight: FontWeight.w600,
                               color: isSelected
                                   ? colorScheme.onPrimary
@@ -279,7 +275,7 @@ class _CollectionHymnAdditionBottomSheetState
                         title: Text(
                           hymn.title,
                           style: GoogleFonts.notoSans(
-                            fontSize: defaultSize * 0.75,
+                            fontSize: context.font(14.25),
                             fontWeight: FontWeight.w600,
                             color: colorScheme.onSurface,
                           ),
@@ -308,25 +304,24 @@ class _CollectionHymnAdditionBottomSheetState
 
   Widget _buildActionButton(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final defaultSize = SizeConfig.defaultSize;
     final colorScheme = Theme.of(context).colorScheme;
     return Padding(
-      padding: EdgeInsets.all(defaultSize),
+      padding: EdgeInsets.all(context.space(5)),
       child: ElevatedButton(
         onPressed: _selectedHymnIds.isNotEmpty ? _addSelectedHymns : null,
         style: ElevatedButton.styleFrom(
           backgroundColor: colorScheme.primary,
           foregroundColor: colorScheme.onPrimary,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(defaultSize * 0.5),
+            borderRadius: BorderRadius.circular(context.radius(2.5)),
           ),
-          padding: EdgeInsets.symmetric(vertical: defaultSize * 0.75),
+          padding: EdgeInsets.symmetric(vertical: context.space(3.75)),
           minimumSize: Size(double.infinity, 0),
         ),
         child: Text(
           l10n.addToCollection(_selectedHymnIds.length),
           style: GoogleFonts.notoSans(
-            fontSize: defaultSize * 0.8,
+            fontSize: context.font(15.2),
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -342,9 +337,7 @@ class _CollectionHymnAdditionBottomSheetState
 
   @override
   Widget build(BuildContext context) {
-    SizeConfig.init(context);
-    final defaultSize = SizeConfig.defaultSize;
-    final vh = SizeConfig.vh;
+    final vh = context.vh;
     final colorScheme = Theme.of(context).colorScheme;
 
     return DismissibleKeyboard(
@@ -353,7 +346,7 @@ class _CollectionHymnAdditionBottomSheetState
         decoration: BoxDecoration(
           color: colorScheme.surface,
           borderRadius: BorderRadius.vertical(
-            top: Radius.circular(defaultSize),
+            top: Radius.circular(context.radius(5)),
           ),
         ),
         child: Column(

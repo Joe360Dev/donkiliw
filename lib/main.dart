@@ -10,6 +10,7 @@ import 'package:upgrader/upgrader.dart';
 import 'package:flutter/services.dart';
 import 'package:donkiliw/l10n/app_localizations.dart';
 import 'package:donkiliw/utils/fallback_localizations.dart';
+import 'package:donkiliw/utils/size_x.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -61,6 +62,14 @@ class MyApp extends StatelessWidget {
                 FallbackMaterialLocalizationsDelegate(),
                 FallbackCupertinoLocalizationsDelegate(),
               ],
+              // Cap the user's text scale so large display zoom can't
+              // overflow fixed-size rows (see SizeX.maxUserTextScale).
+              builder: (context, child) => MediaQuery(
+                data: MediaQuery.of(context).copyWith(
+                  textScaler: context.appTextScaler,
+                ),
+                child: child!,
+              ),
               routes: PageRouter.routes,
               onGenerateRoute: PageRouter.onGenerateRoute,
               home: UpgradeAlert(

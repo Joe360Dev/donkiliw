@@ -3,7 +3,7 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:donkiliw/l10n/app_localizations.dart';
 import 'package:donkiliw/models/hymn.dart';
 import 'package:donkiliw/utils/database_helper.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 import 'package:donkiliw/widgets/add_hymn_to_collection_bottom_sheet.dart';
 import 'package:donkiliw/widgets/circular_icon_text_button.dart';
 import 'package:donkiliw/widgets/hymn_section_widget.dart';
@@ -37,7 +37,7 @@ class HymnActionsBottomSheet extends StatefulWidget {
       showDragHandle: true,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(SizeConfig.defaultSize),
+          top: Radius.circular(context.radius(5)),
         ),
       ),
       builder: (context) => HymnActionsBottomSheet(
@@ -56,6 +56,7 @@ class _HymnActionsBottomSheetState extends State<HymnActionsBottomSheet> {
     final dbHelper = DatabaseHelper();
     final originallyLiked = widget.hymn.isLiked;
     final colorScheme = Theme.of(context).colorScheme;
+    final toastFontSize = context.font(16.15);
 
     setState(() {
       widget.hymn.isLiked = !originallyLiked;
@@ -73,7 +74,7 @@ class _HymnActionsBottomSheetState extends State<HymnActionsBottomSheet> {
             widget.hymn.isLiked ? 'liked' : 'unliked',
           ),
           style: TextStyle(
-            fontSize: SizeConfig.defaultSize * .85,
+            fontSize: toastFontSize,
             fontWeight: FontWeight.w500,
             color: colorScheme.surface,
           ),
@@ -178,7 +179,6 @@ class _HymnActionsBottomSheetState extends State<HymnActionsBottomSheet> {
     final packageInfo = await PackageInfo.fromPlatform();
     final appName = packageInfo.appName;
     final colorScheme = theme.colorScheme;
-    final defaultSize = SizeConfig.defaultSize;
 
     try {
       final hasPermission = await _requestPermissions();
@@ -203,7 +203,7 @@ class _HymnActionsBottomSheetState extends State<HymnActionsBottomSheet> {
         color: colorScheme.surface,
         child: Container(
           width: vw,
-          padding: EdgeInsets.all(defaultSize),
+          padding: EdgeInsets.all(context.space(5)),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -212,19 +212,19 @@ class _HymnActionsBottomSheetState extends State<HymnActionsBottomSheet> {
                 widget.hymn.title,
                 style: GoogleFonts.notoSans(
                   fontWeight: FontWeight.bold,
-                  fontSize: defaultSize * 1.2,
+                  fontSize: context.font(22.8),
                   color: colorScheme.primary,
                 ),
               ),
               Text(
                 '${widget.hymn.bookName} No. ${widget.hymn.number}',
                 style: GoogleFonts.notoSans(
-                  fontSize: defaultSize * 0.9,
+                  fontSize: context.font(17.1),
                   fontWeight: FontWeight.w500,
                   color: colorScheme.secondary,
                 ),
               ),
-              SizedBox(height: defaultSize),
+              SizedBox(height: context.space(5)),
               ...widget.hymn.sections
                   .where((s) => s.sectionType != 'title')
                   .map((s) => HymnSectionWidget(
@@ -232,11 +232,11 @@ class _HymnActionsBottomSheetState extends State<HymnActionsBottomSheet> {
                         fontSize: 16,
                       )),
               const Divider(),
-              SizedBox(height: defaultSize * 0.5),
+              SizedBox(height: context.space(2.5)),
               Text(
                 l10n.signature(appName),
                 style: GoogleFonts.notoSans(
-                  fontSize: defaultSize * 0.7,
+                  fontSize: context.font(13.3),
                   color: colorScheme.onSurface.withAlpha(120),
                   fontStyle: FontStyle.italic,
                 ),
@@ -326,20 +326,19 @@ class _HymnActionsBottomSheetState extends State<HymnActionsBottomSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final defaultSize = SizeConfig.defaultSize;
 
     return ListView(
       shrinkWrap: true,
       padding: EdgeInsets.only(
-          bottom: MediaQuery.of(context).padding.bottom + defaultSize),
+          bottom: MediaQuery.of(context).padding.bottom + context.space(5)),
       children: [
         Padding(
-          padding: EdgeInsets.all(defaultSize * 0.5),
+          padding: EdgeInsets.all(context.space(2.5)),
           child: Text(
             widget.hymn.title,
             textAlign: TextAlign.center,
             style: GoogleFonts.notoSans(
-                fontWeight: FontWeight.w600, fontSize: defaultSize * 0.9),
+                fontWeight: FontWeight.w600, fontSize: context.font(17.1)),
           ),
         ),
         Row(

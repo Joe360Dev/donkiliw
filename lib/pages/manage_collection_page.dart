@@ -3,7 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:donkiliw/models/hymn.dart';
 import 'package:donkiliw/models/hymn_collection.dart';
 import 'package:donkiliw/utils/database_helper.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 import 'package:donkiliw/widgets/collection_hymn_addition_bottom_sheet.dart';
 import 'package:donkiliw/widgets/collection_hymn_list_tile.dart';
 import 'package:donkiliw/widgets/dismissible_keyboard.dart';
@@ -128,7 +128,6 @@ class _ManageCollectionPageState extends State<ManageCollectionPage> {
     });
 
     if (mounted) {
-      final defaultSize = SizeConfig.defaultSize;
       final colorScheme = Theme.of(context).colorScheme;
       final textTheme = Theme.of(context).textTheme;
 
@@ -139,7 +138,7 @@ class _ManageCollectionPageState extends State<ManageCollectionPage> {
           l10n.hymnRemovedFromCollection,
           style: textTheme.titleMedium!.copyWith(
             color: colorScheme.surface,
-            fontSize: defaultSize * .85,
+            fontSize: context.font(16.15),
             fontWeight: FontWeight.w500,
           ),
           overflow: TextOverflow.ellipsis,
@@ -184,7 +183,6 @@ class _ManageCollectionPageState extends State<ManageCollectionPage> {
     _descriptionController.text = _collection.description ?? '';
 
     if (mounted) {
-      final defaultSize = SizeConfig.defaultSize;
       final colorScheme = Theme.of(context).colorScheme;
       final textTheme = Theme.of(context).textTheme;
 
@@ -195,7 +193,7 @@ class _ManageCollectionPageState extends State<ManageCollectionPage> {
           'Collection mise à avec succès !',
           style: textTheme.titleMedium!.copyWith(
             color: colorScheme.surface,
-            fontSize: defaultSize * .85,
+            fontSize: context.font(16.15),
             fontWeight: FontWeight.w500,
           ),
           overflow: TextOverflow.ellipsis,
@@ -227,8 +225,6 @@ class _ManageCollectionPageState extends State<ManageCollectionPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    SizeConfig.init(context);
-    final defaultSize = SizeConfig.defaultSize;
     final colorScheme = Theme.of(context).colorScheme;
 
     return FutureBuilderWrapper<HymnCollection>(
@@ -252,7 +248,7 @@ class _ManageCollectionPageState extends State<ManageCollectionPage> {
                       ? l10n.editCollection
                       : _collection.title ?? l10n.noTitleCollection,
                   style: GoogleFonts.notoSans().copyWith(
-                    fontSize: defaultSize * .9,
+                    fontSize: context.font(17.1),
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -272,7 +268,7 @@ class _ManageCollectionPageState extends State<ManageCollectionPage> {
                       _isEditing ? l10n.save : l10n.edit,
                       style: GoogleFonts.notoSans().copyWith(
                         color: colorScheme.onPrimary,
-                        fontSize: defaultSize * .75,
+                        fontSize: context.font(14.25),
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -280,15 +276,16 @@ class _ManageCollectionPageState extends State<ManageCollectionPage> {
                 ],
               ),
               body: Container(
-                padding: EdgeInsets.all(defaultSize * .25),
+                padding: EdgeInsets.all(context.space(1.25)),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(
-                      padding: EdgeInsets.all(defaultSize * .5),
+                      padding: EdgeInsets.all(context.space(2.5)),
                       decoration: BoxDecoration(
                         color: colorScheme.surfaceContainerLow.withAlpha(100),
-                        borderRadius: BorderRadius.circular(defaultSize * .5),
+                        borderRadius:
+                            BorderRadius.circular(context.radius(2.5)),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -297,26 +294,26 @@ class _ManageCollectionPageState extends State<ManageCollectionPage> {
                             Text(
                               l10n.collectionName,
                               style: GoogleFonts.notoSans().copyWith(
-                                fontSize: defaultSize * .9,
+                                fontSize: context.font(17.1),
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
-                            SizedBox(height: defaultSize * .5),
+                            SizedBox(height: context.space(2.5)),
                             TextField(
                               controller: _titleController,
                               style: GoogleFonts.notoSans().copyWith(
-                                fontSize: defaultSize * .75,
+                                fontSize: context.font(14.25),
                                 fontWeight: FontWeight.w600,
                               ),
                               decoration: InputDecoration(
                                 hintText: '...',
                                 contentPadding: EdgeInsets.symmetric(
-                                  vertical: defaultSize * .5,
-                                  horizontal: defaultSize * .5,
+                                  vertical: context.space(2.5),
+                                  horizontal: context.space(2.5),
                                 ),
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(
-                                    defaultSize * .5,
+                                    context.radius(2.5),
                                   ),
                                   borderSide: BorderSide(
                                     width: .5,
@@ -324,7 +321,7 @@ class _ManageCollectionPageState extends State<ManageCollectionPage> {
                                 ),
                                 focusedBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(
-                                    defaultSize * .5,
+                                    context.radius(2.5),
                                   ),
                                   borderSide: BorderSide(
                                     width: .5,
@@ -333,36 +330,36 @@ class _ManageCollectionPageState extends State<ManageCollectionPage> {
                                 ),
                               ),
                             ),
-                            SizedBox(height: defaultSize * .5),
+                            SizedBox(height: context.space(2.5)),
                             Text(
                               l10n.description,
                               style: GoogleFonts.notoSans().copyWith(
-                                fontSize: defaultSize * .9,
+                                fontSize: context.font(17.1),
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
-                            SizedBox(height: defaultSize * .5),
+                            SizedBox(height: context.space(2.5)),
                             TextField(
                               controller: _descriptionController,
                               maxLines: 3,
                               style: GoogleFonts.notoSans().copyWith(
-                                fontSize: defaultSize * .75,
+                                fontSize: context.font(14.25),
                                 fontWeight: FontWeight.w600,
                               ),
                               decoration: InputDecoration(
                                 hintText: l10n.collectionDescription,
                                 hintStyle: GoogleFonts.notoSans().copyWith(
-                                  fontSize: defaultSize * .75,
+                                  fontSize: context.font(14.25),
                                   fontWeight: FontWeight.w600,
                                   color: colorScheme.secondary.withAlpha(200),
                                 ),
                                 contentPadding: EdgeInsets.symmetric(
-                                  vertical: defaultSize * .5,
-                                  horizontal: defaultSize * .5,
+                                  vertical: context.space(2.5),
+                                  horizontal: context.space(2.5),
                                 ),
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(
-                                    defaultSize * .5,
+                                    context.radius(2.5),
                                   ),
                                   borderSide: BorderSide(
                                     width: .5,
@@ -370,7 +367,7 @@ class _ManageCollectionPageState extends State<ManageCollectionPage> {
                                 ),
                                 focusedBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(
-                                    defaultSize * .5,
+                                    context.radius(2.5),
                                   ),
                                   borderSide: BorderSide(
                                     width: .5,
@@ -383,28 +380,28 @@ class _ManageCollectionPageState extends State<ManageCollectionPage> {
                             Text(
                               _collection.title ?? l10n.noTitle,
                               style: GoogleFonts.notoSans().copyWith(
-                                fontSize: defaultSize,
+                                fontSize: context.font(19),
                                 fontWeight: FontWeight.w600,
                                 color: colorScheme.onSurface,
                               ),
                             ),
                             SizedBox(
-                              height: defaultSize * .25,
+                              height: context.space(1.25),
                               width: double.infinity,
                             ),
                             ExpandableText(
                               text: _collection.description,
                               style: GoogleFonts.notoSans().copyWith(
-                                fontSize: defaultSize * 0.75,
+                                fontSize: context.font(14.25),
                                 color: colorScheme.onSurface,
                               ),
                             ),
-                            SizedBox(height: defaultSize * .25),
+                            SizedBox(height: context.space(1.25)),
                             Text(
                               l10n.createdAt(
                                   _formatDate(collection.creationDate)),
                               style: GoogleFonts.notoSans().copyWith(
-                                fontSize: defaultSize * 0.7,
+                                fontSize: context.font(13.3),
                                 color: colorScheme.onPrimaryContainer,
                               ),
                             ),
@@ -412,14 +409,15 @@ class _ManageCollectionPageState extends State<ManageCollectionPage> {
                         ],
                       ),
                     ),
-                    SizedBox(height: defaultSize * .5),
+                    SizedBox(height: context.space(2.5)),
                     Expanded(
                       child: Container(
                         width: double.infinity,
-                        padding: EdgeInsets.all(defaultSize * .5),
+                        padding: EdgeInsets.all(context.space(2.5)),
                         decoration: BoxDecoration(
                           color: colorScheme.surfaceContainerLow.withAlpha(100),
-                          borderRadius: BorderRadius.circular(defaultSize * .5),
+                          borderRadius:
+                              BorderRadius.circular(context.radius(2.5)),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -429,7 +427,7 @@ class _ManageCollectionPageState extends State<ManageCollectionPage> {
                               title: Text(
                                 l10n.hymns,
                                 style: GoogleFonts.notoSans().copyWith(
-                                  fontSize: defaultSize * .9,
+                                  fontSize: context.font(17.1),
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -440,13 +438,13 @@ class _ManageCollectionPageState extends State<ManageCollectionPage> {
                                 label: Text(
                                   l10n.hymns,
                                   style: GoogleFonts.notoSans().copyWith(
-                                    fontSize: defaultSize * .8,
+                                    fontSize: context.font(15.2),
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
                                 icon: Icon(
                                   Icons.add_box_outlined,
-                                  size: defaultSize,
+                                  size: context.icon(5),
                                   color: colorScheme.primary,
                                 ),
                                 style: TextButton.styleFrom(
@@ -456,7 +454,7 @@ class _ManageCollectionPageState extends State<ManageCollectionPage> {
                                 ),
                               ),
                             ),
-                            SizedBox(height: defaultSize * .5),
+                            SizedBox(height: context.space(2.5)),
                             Expanded(
                               child: (() {
                                 final List<Hymn> uniqueHymns = [];

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 import 'package:donkiliw/pages/theme_details_page.dart';
 
 class HymnThemeCard extends StatelessWidget {
@@ -17,15 +17,13 @@ class HymnThemeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    SizeConfig.init(context);
-    final defaultSize = SizeConfig.defaultSize;
     final textTheme = Theme.of(context).textTheme;
     final colorScheme = Theme.of(context).colorScheme;
 
     return Material(
       color: Colors.transparent,
       borderRadius: BorderRadius.circular(
-        defaultSize * 0.3,
+        context.radius(1.5),
       ),
       child: InkWell(
         onTap: () {
@@ -38,12 +36,12 @@ class HymnThemeCard extends StatelessWidget {
         },
         child: Container(
           padding: EdgeInsets.all(
-            defaultSize * .5,
+            context.space(2.5),
           ),
-          width: defaultSize * 8.5,
+          width: context.space(42.5),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(
-              defaultSize * .3,
+              context.radius(1.5),
             ),
             color: colorScheme.primary.withAlpha(100),
           ),
@@ -51,14 +49,14 @@ class HymnThemeCard extends StatelessWidget {
             children: [
               SvgPicture.asset(
                 'assets/svg_icons/$iconPath',
-                height: defaultSize * 2,
-                width: defaultSize * 2,
+                height: context.space(10),
+                width: context.space(10),
                 colorFilter: ColorFilter.mode(
                   colorScheme.primary,
                   BlendMode.srcIn,
                 ),
               ),
-              SizedBox(width: defaultSize * .5),
+              SizedBox(width: context.space(2.5)),
               Expanded(
                 child: Text(
                   title,
@@ -67,7 +65,7 @@ class HymnThemeCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: textTheme.titleMedium!.copyWith(
                     color: colorScheme.onSurface,
-                    fontSize: defaultSize * .8,
+                    fontSize: context.font(15.2),
                     fontWeight: FontWeight.w500,
                     height: 1.2,
                   ),

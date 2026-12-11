@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:donkiliw/providers/settings_provider.dart';
 import 'package:donkiliw/utils/language_enum.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 import 'package:provider/provider.dart';
 
 class LanguageSettingsPage extends StatefulWidget {
@@ -13,19 +13,15 @@ class LanguageSettingsPage extends StatefulWidget {
   static const String routeName = '/settings-language';
 
   @override
-  State<LanguageSettingsPage> createState() =>
-      _LanguageSettingsPageState();
+  State<LanguageSettingsPage> createState() => _LanguageSettingsPageState();
 }
 
-class _LanguageSettingsPageState
-    extends State<LanguageSettingsPage> {
+class _LanguageSettingsPageState extends State<LanguageSettingsPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final settings = Provider.of<SettingsProvider>(context);
     Language language = settings.language;
-    SizeConfig.init(context);
-    final defaultSize = SizeConfig.defaultSize;
     final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(
@@ -38,7 +34,7 @@ class _LanguageSettingsPageState
         title: Text(
           l10n.languageLabel,
           style: GoogleFonts.notoSans().copyWith(
-            fontSize: defaultSize,
+            fontSize: context.font(19),
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -49,8 +45,7 @@ class _LanguageSettingsPageState
             value: language == Language.french,
             onChanged: (value) {
               setState(() {
-                language =
-                    value == true ? Language.french : language;
+                language = value == true ? Language.french : language;
                 settings.setLanguage(language);
               });
             },
@@ -68,8 +63,7 @@ class _LanguageSettingsPageState
             value: language == Language.bambara,
             onChanged: (value) {
               setState(() {
-                language =
-                    value == true ? Language.bambara : language;
+                language = value == true ? Language.bambara : language;
                 settings.setLanguage(language);
               });
             },
@@ -91,8 +85,7 @@ class _LanguageSettingsPageState
             value: language == Language.english,
             onChanged: (value) {
               setState(() {
-                language =
-                    value == true ? Language.english : language;
+                language = value == true ? Language.english : language;
                 settings.setLanguage(language);
               });
             },

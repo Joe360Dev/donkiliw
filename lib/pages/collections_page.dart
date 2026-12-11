@@ -3,7 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:donkiliw/models/hymn_collection.dart';
 import 'package:donkiliw/pages/manage_collection_page.dart';
 import 'package:donkiliw/utils/database_helper.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 import 'package:donkiliw/widgets/future_builder_wrapper.dart';
 import 'package:donkiliw/widgets/hymn_collection_card.dart';
 import 'package:donkiliw/l10n/app_localizations.dart';
@@ -12,8 +12,7 @@ class CollectionsPage extends StatefulWidget {
   const CollectionsPage({super.key});
 
   @override
-  State<CollectionsPage> createState() =>
-      _CollectionsPageState();
+  State<CollectionsPage> createState() => _CollectionsPageState();
 }
 
 class _CollectionsPageState extends State<CollectionsPage>
@@ -41,8 +40,6 @@ class _CollectionsPageState extends State<CollectionsPage>
     final l10n = AppLocalizations.of(context)!;
     super.build(context);
 
-    SizeConfig.init(context);
-    final defaultSize = SizeConfig.defaultSize;
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final textTheme = theme.textTheme;
@@ -54,20 +51,20 @@ class _CollectionsPageState extends State<CollectionsPage>
         title: Text(
           l10n.myCollections,
           style: GoogleFonts.notoSans().copyWith(
-            fontSize: defaultSize,
+            fontSize: context.font(19),
             fontWeight: FontWeight.w600,
           ),
         ),
         bottom: PreferredSize(
           preferredSize: Size.fromHeight(
-            defaultSize * 3,
+            context.space(15),
           ),
           child: Flexible(
             child: Container(
               width: double.infinity,
               padding: EdgeInsets.symmetric(
-                horizontal: defaultSize * .5,
-                vertical: defaultSize * .25,
+                horizontal: context.space(2.5),
+                vertical: context.space(1.25),
               ),
               color: colorScheme.surface,
               child: ElevatedButton.icon(
@@ -84,27 +81,26 @@ class _CollectionsPageState extends State<CollectionsPage>
                 style: OutlinedButton.styleFrom(
                   elevation: 1,
                   shadowColor: theme.shadowColor.withAlpha(100),
-                  overlayColor:
-                      colorScheme.surfaceContainerLowest,
+                  overlayColor: colorScheme.surfaceContainerLowest,
                   backgroundColor: colorScheme.primary,
                   padding: EdgeInsets.symmetric(
-                    vertical: defaultSize * .55,
+                    vertical: context.space(2.75),
                   ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(
-                      defaultSize * .35,
+                      context.radius(1.75),
                     ),
                   ),
                 ),
                 icon: Icon(
                   Icons.add_box_outlined,
-                  size: defaultSize * 1.2,
+                  size: context.icon(6),
                   color: colorScheme.onPrimary,
                 ),
                 label: Text(
                   l10n.createNewCollection,
                   style: textTheme.titleMedium!.copyWith(
-                    fontSize: defaultSize * .85,
+                    fontSize: context.font(16.15),
                     height: 1,
                     color: colorScheme.onPrimary,
                     fontWeight: FontWeight.w600,
@@ -128,11 +124,11 @@ class _CollectionsPageState extends State<CollectionsPage>
             return ListView.separated(
               itemCount: collections.length,
               padding: EdgeInsets.symmetric(
-                horizontal: defaultSize * .25,
+                horizontal: context.space(1.25),
               ),
               separatorBuilder: (_, index) => Divider(
-                endIndent: defaultSize * .5,
-                indent: defaultSize * .5,
+                endIndent: context.space(2.5),
+                indent: context.space(2.5),
                 thickness: 2,
                 color: colorScheme.outlineVariant,
               ),

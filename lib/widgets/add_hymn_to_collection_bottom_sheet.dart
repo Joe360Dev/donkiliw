@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:donkiliw/models/hymn_collection.dart';
 import 'package:donkiliw/utils/database_helper.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 import 'package:donkiliw/widgets/dismissible_keyboard.dart';
 import 'package:donkiliw/widgets/future_builder_wrapper.dart';
 import 'package:toastification/toastification.dart';
@@ -25,8 +25,7 @@ class AddHymnToCollectionBottomSheet extends StatefulWidget {
 class _AddHymnToCollectionBottomSheetState
     extends State<AddHymnToCollectionBottomSheet> {
   late Future<List<HymnCollection>> _collectionsFuture;
-  final TextEditingController _searchController =
-      TextEditingController();
+  final TextEditingController _searchController = TextEditingController();
   List<HymnCollection> _filteredCollections = [];
   final Set<int> _selectedCollectionIds = {};
 
@@ -34,8 +33,7 @@ class _AddHymnToCollectionBottomSheetState
   void initState() {
     super.initState();
     final dbHelper = DatabaseHelper();
-    _collectionsFuture =
-        dbHelper.getAllCollections().then((collections) {
+    _collectionsFuture = dbHelper.getAllCollections().then((collections) {
       _filteredCollections = collections;
       return _filteredCollections;
     });
@@ -46,14 +44,9 @@ class _AddHymnToCollectionBottomSheetState
     final query = _searchController.text.toLowerCase();
     _collectionsFuture.then((allCollections) {
       setState(() {
-        _filteredCollections =
-            allCollections.where((collection) {
-          return collection.title!
-                  .toLowerCase()
-                  .contains(query) ||
-              (collection.description ?? '')
-                  .toLowerCase()
-                  .contains(query);
+        _filteredCollections = allCollections.where((collection) {
+          return collection.title!.toLowerCase().contains(query) ||
+              (collection.description ?? '').toLowerCase().contains(query);
         }).toList();
       });
     });
@@ -62,18 +55,17 @@ class _AddHymnToCollectionBottomSheetState
   Widget _buildHeader(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    final defaultSize = SizeConfig.defaultSize;
     final colorScheme = Theme.of(context).colorScheme;
     return Container(
       width: double.infinity,
       alignment: Alignment.center,
       padding: EdgeInsets.symmetric(
-        vertical: defaultSize * .75,
+        vertical: context.space(3.75),
       ),
       child: Text(
         l10n.selectionCollection,
         style: GoogleFonts.notoSans().copyWith(
-          fontSize: defaultSize * 0.9,
+          fontSize: context.font(17.1),
           fontWeight: FontWeight.w600,
           color: colorScheme.onSurface,
         ),
@@ -84,14 +76,13 @@ class _AddHymnToCollectionBottomSheetState
   Widget _buildSearchBar(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    final defaultSize = SizeConfig.defaultSize;
     final colorScheme = Theme.of(context).colorScheme;
     return Padding(
-      padding: EdgeInsets.all(defaultSize * 0.5),
+      padding: EdgeInsets.all(context.space(2.5)),
       child: TextField(
         controller: _searchController,
         style: GoogleFonts.notoSans().copyWith(
-          fontSize: defaultSize * 0.75,
+          fontSize: context.font(14.25),
           fontWeight: FontWeight.w500,
           color: colorScheme.onSurface,
         ),
@@ -99,24 +90,23 @@ class _AddHymnToCollectionBottomSheetState
           filled: true,
           fillColor: colorScheme.surfaceContainerLow,
           contentPadding: EdgeInsets.symmetric(
-            horizontal: defaultSize,
-            vertical: defaultSize * 0.5,
+            horizontal: context.space(5),
+            vertical: context.space(2.5),
           ),
           border: OutlineInputBorder(
-            borderRadius:
-                BorderRadius.circular(defaultSize * 0.5),
+            borderRadius: BorderRadius.circular(context.radius(2.5)),
             borderSide: BorderSide.none,
           ),
           hintText: l10n.searchCollection,
           hintStyle: GoogleFonts.notoSans().copyWith(
-            fontSize: defaultSize * 0.75,
+            fontSize: context.font(14.25),
             fontWeight: FontWeight.w500,
             color: colorScheme.onSurface.withAlpha(150),
           ),
           suffixIcon: Icon(
             Icons.search,
             color: colorScheme.onSurface.withAlpha(200),
-            size: defaultSize,
+            size: context.icon(5),
           ),
         ),
       ),
@@ -136,7 +126,6 @@ class _AddHymnToCollectionBottomSheetState
   Widget _buildCollectionList(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    final defaultSize = SizeConfig.defaultSize;
     final colorScheme = Theme.of(context).colorScheme;
 
     return FutureBuilderWrapper<List<HymnCollection>>(
@@ -147,18 +136,17 @@ class _AddHymnToCollectionBottomSheetState
           itemCount: _filteredCollections.length,
           itemBuilder: (context, index) {
             final collection = _filteredCollections[index];
-            final isSelected =
-                _selectedCollectionIds.contains(collection.id);
+            final isSelected = _selectedCollectionIds.contains(collection.id);
             return ListTile(
               leading: CircleAvatar(
-                radius: defaultSize * 0.75,
+                radius: context.space(3.75),
                 backgroundColor: isSelected
                     ? colorScheme.primary
                     : colorScheme.surfaceContainer,
                 child: Text(
                   '${collection.id}',
                   style: GoogleFonts.notoSans().copyWith(
-                    fontSize: defaultSize * 0.6,
+                    fontSize: context.font(11.4),
                     fontWeight: FontWeight.w600,
                     color: isSelected
                         ? colorScheme.onPrimary
@@ -169,7 +157,7 @@ class _AddHymnToCollectionBottomSheetState
               title: Text(
                 collection.title!,
                 style: GoogleFonts.notoSans().copyWith(
-                  fontSize: defaultSize * 0.75,
+                  fontSize: context.font(14.25),
                   fontWeight: FontWeight.w600,
                   color: colorScheme.onSurface,
                 ),
@@ -178,28 +166,23 @@ class _AddHymnToCollectionBottomSheetState
                   ? Text(
                       collection.description!,
                       style: GoogleFonts.notoSans().copyWith(
-                        fontSize: defaultSize * .6,
+                        fontSize: context.font(11.4),
                         fontWeight: FontWeight.w600,
-                        color:
-                            colorScheme.onSurface.withAlpha(180),
+                        color: colorScheme.onSurface.withAlpha(180),
                       ),
                       overflow: TextOverflow.ellipsis,
                       maxLines: 1,
                     )
                   : null,
               trailing: Icon(
-                isSelected
-                    ? Icons.check_circle
-                    : Icons.circle_outlined,
+                isSelected ? Icons.check_circle : Icons.circle_outlined,
                 color: isSelected
                     ? colorScheme.primary
                     : colorScheme.onSurface.withAlpha(150),
               ),
-              onTap: () =>
-                  _onToggleCollectionSelection(collection.id!),
+              onTap: () => _onToggleCollectionSelection(collection.id!),
               selected: isSelected,
-              selectedTileColor:
-                  colorScheme.primary.withAlpha(150),
+              selectedTileColor: colorScheme.primary.withAlpha(150),
             );
           },
         );
@@ -219,7 +202,6 @@ class _AddHymnToCollectionBottomSheetState
     }
 
     if (mounted) {
-      final defaultSize = SizeConfig.defaultSize;
       final colorScheme = Theme.of(context).colorScheme;
       final textTheme = Theme.of(context).textTheme;
 
@@ -238,7 +220,7 @@ class _AddHymnToCollectionBottomSheetState
           ),
           style: textTheme.titleMedium!.copyWith(
             color: colorScheme.surface,
-            fontSize: defaultSize * .85,
+            fontSize: context.font(16.15),
             fontWeight: FontWeight.w500,
           ),
           overflow: TextOverflow.ellipsis,
@@ -262,10 +244,9 @@ class _AddHymnToCollectionBottomSheetState
 
   Widget _buildActionButton(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final defaultSize = SizeConfig.defaultSize;
     final colorScheme = Theme.of(context).colorScheme;
     return Padding(
-      padding: EdgeInsets.all(defaultSize),
+      padding: EdgeInsets.all(context.space(5)),
       child: ElevatedButton(
         onPressed: _selectedCollectionIds.isNotEmpty
             ? _addHymnToSelectedCollections
@@ -274,11 +255,9 @@ class _AddHymnToCollectionBottomSheetState
           backgroundColor: colorScheme.primary,
           foregroundColor: colorScheme.onPrimary,
           shape: RoundedRectangleBorder(
-            borderRadius:
-                BorderRadius.circular(defaultSize * 0.5),
+            borderRadius: BorderRadius.circular(context.radius(2.5)),
           ),
-          padding:
-              EdgeInsets.symmetric(vertical: defaultSize * 0.75),
+          padding: EdgeInsets.symmetric(vertical: context.space(3.75)),
           minimumSize: Size(double.infinity, 0), // Full width
         ),
         child: Text(
@@ -286,7 +265,7 @@ class _AddHymnToCollectionBottomSheetState
             _selectedCollectionIds.length,
           ),
           style: GoogleFonts.notoSans().copyWith(
-            fontSize: defaultSize * 0.8,
+            fontSize: context.font(15.2),
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -302,9 +281,7 @@ class _AddHymnToCollectionBottomSheetState
 
   @override
   Widget build(BuildContext context) {
-    SizeConfig.init(context);
-    final defaultSize = SizeConfig.defaultSize;
-    final vh = SizeConfig.vh;
+    final vh = context.vh;
     final colorScheme = Theme.of(context).colorScheme;
 
     return DismissibleKeyboard(
@@ -313,7 +290,7 @@ class _AddHymnToCollectionBottomSheetState
         decoration: BoxDecoration(
           color: colorScheme.surface,
           borderRadius: BorderRadius.vertical(
-            top: Radius.circular(defaultSize),
+            top: Radius.circular(context.radius(5)),
           ),
         ),
         child: Column(

@@ -4,7 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:donkiliw/pages/about_page.dart';
 import 'package:donkiliw/pages/appearence_setting_page.dart';
 import 'package:donkiliw/pages/language_setting_page.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 import 'package:donkiliw/l10n/app_localizations.dart';
 
 class SettingsPage extends StatefulWidget {
@@ -19,8 +19,6 @@ class _SettingsPageState extends State<SettingsPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    SizeConfig.init(context);
-    final defaultSize = SizeConfig.defaultSize;
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
@@ -32,14 +30,14 @@ class _SettingsPageState extends State<SettingsPage> {
         title: Text(
           l10n.settings,
           style: GoogleFonts.notoSans().copyWith(
-            fontSize: defaultSize,
+            fontSize: context.font(19),
             fontWeight: FontWeight.w600,
           ),
         ),
       ),
       body: ListView(
         padding: EdgeInsets.symmetric(
-          vertical: defaultSize * .5,
+          vertical: context.space(2.5),
         ),
         children: [
           SwitchListTile(
@@ -51,10 +49,9 @@ class _SettingsPageState extends State<SettingsPage> {
                 l10n.connectedMode,
                 style: defaultTextStyle.style.copyWith(
                   fontSize: textTheme.titleMedium!.fontSize,
-                  color:
-                      colorScheme.brightness == Brightness.dark
-                          ? Colors.grey.shade600
-                          : null,
+                  color: colorScheme.brightness == Brightness.dark
+                      ? Colors.grey.shade600
+                      : null,
                 ),
               );
             }),
@@ -64,9 +61,8 @@ class _SettingsPageState extends State<SettingsPage> {
                 child: Text(
                   l10n.connectedModeDescription,
                   style: DefaultTextStyle.of(ctx).style.copyWith(
-                        fontSize: defaultSize * .6,
-                        color: colorScheme.brightness ==
-                                Brightness.dark
+                        fontSize: context.font(11.4),
+                        color: colorScheme.brightness == Brightness.dark
                             ? Colors.grey.shade600
                             : null,
                       ),
@@ -88,7 +84,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   Text(
                     l10n.language,
                     style: textTheme.bodyMedium!.copyWith(
-                      fontSize: defaultSize * .75,
+                      fontSize: context.font(14.25),
                       color: colorScheme.onSurfaceVariant,
                     ),
                   ),

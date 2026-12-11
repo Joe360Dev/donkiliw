@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:donkiliw/providers/settings_provider.dart';
 import 'package:donkiliw/utils/app_theme.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 import 'package:donkiliw/widgets/circular_color_choice_chip.dart';
 import 'package:provider/provider.dart';
 import 'package:donkiliw/l10n/app_localizations.dart';
@@ -16,8 +16,6 @@ class AppearenceSettingPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    SizeConfig.init(context);
-    final defaultSize = SizeConfig.defaultSize;
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final settings = Provider.of<SettingsProvider>(context);
@@ -37,15 +35,15 @@ class AppearenceSettingPage extends StatelessWidget {
         title: Text(
           l10n.appearancePageTitle,
           style: GoogleFonts.notoSans().copyWith(
-            fontSize: defaultSize,
+            fontSize: context.font(19),
             fontWeight: FontWeight.w600,
           ),
         ),
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(
-          vertical: defaultSize * .5,
-          horizontal: defaultSize * .5,
+          vertical: context.space(2.5),
+          horizontal: context.space(2.5),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -54,16 +52,16 @@ class AppearenceSettingPage extends StatelessWidget {
               title: Text(
                 l10n.themeMode,
                 style: textTheme.titleMedium!.copyWith(
-                  fontSize: defaultSize * .9,
+                  fontSize: context.font(17.1),
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0,
                 ),
               ),
               subtitle: Container(
                 padding: EdgeInsets.only(
-                  top: defaultSize * .7,
-                  left: defaultSize * .5,
-                  right: defaultSize * .5,
+                  top: context.space(3.5),
+                  left: context.space(2.5),
+                  right: context.space(2.5),
                 ),
                 child: SegmentedButton<ThemeMode>(
                   segments: <ButtonSegment<ThemeMode>>[
@@ -103,21 +101,21 @@ class AppearenceSettingPage extends StatelessWidget {
               ),
               contentPadding: EdgeInsets.zero,
             ),
-            Divider(height: defaultSize),
+            Divider(height: context.space(5)),
             ListTile(
               title: Text(
                 l10n.themeColor,
                 style: textTheme.titleMedium!.copyWith(
-                  fontSize: defaultSize * .9,
+                  fontSize: context.font(17.1),
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0,
                 ),
               ),
               subtitle: Container(
                 padding: EdgeInsets.only(
-                  top: defaultSize * .7,
-                  left: defaultSize * .25,
-                  right: defaultSize * .25,
+                  top: context.space(3.5),
+                  left: context.space(1.25),
+                  right: context.space(1.25),
                 ),
                 child: Wrap(
                   runSpacing: 5.0,
@@ -137,21 +135,21 @@ class AppearenceSettingPage extends StatelessWidget {
               ),
               contentPadding: EdgeInsets.zero,
             ),
-            SizedBox(height: defaultSize * .6),
+            SizedBox(height: context.space(3)),
             ListTile(
               title: Text(
                 l10n.fontSize,
                 style: textTheme.titleMedium!.copyWith(
-                  fontSize: defaultSize * .9,
+                  fontSize: context.font(17.1),
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0,
                 ),
               ),
               subtitle: Container(
                 padding: EdgeInsets.only(
-                  top: defaultSize * .7,
-                  left: defaultSize * .25,
-                  right: defaultSize * .25,
+                  top: context.space(3.5),
+                  left: context.space(1.25),
+                  right: context.space(1.25),
                 ),
                 child: Slider(
                   value: settings.fontSize,
@@ -166,7 +164,7 @@ class AppearenceSettingPage extends StatelessWidget {
               ),
               contentPadding: EdgeInsets.zero,
             ),
-            Divider(height: defaultSize),
+            Divider(height: context.space(5)),
             SwitchListTile(
               value: settings.repeatRefrain,
               onChanged: (value) {
@@ -176,7 +174,7 @@ class AppearenceSettingPage extends StatelessWidget {
               title: Text(
                 l10n.repeatRefrain,
                 style: textTheme.titleMedium!.copyWith(
-                  fontSize: defaultSize * .9,
+                  fontSize: context.font(17.1),
                   fontWeight: FontWeight.w500,
                   letterSpacing: 0,
                 ),

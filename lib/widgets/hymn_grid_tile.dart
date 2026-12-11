@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:donkiliw/models/hymn.dart';
 import 'package:donkiliw/pages/hymn_page.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 
 class HymnGridTile extends StatelessWidget {
   const HymnGridTile({
@@ -15,19 +15,18 @@ class HymnGridTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final defaultSize = SizeConfig.defaultSize;
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
     return GridTile(
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(defaultSize * 0.25),
+        borderRadius: BorderRadius.circular(context.radius(1.25)),
         child: Ink(
           decoration: BoxDecoration(
             color: colorScheme.primary,
             borderRadius: BorderRadius.circular(
-              defaultSize * 0.25,
+              context.radius(1.25),
             ),
           ),
           child: InkWell(
@@ -47,7 +46,7 @@ class HymnGridTile extends StatelessWidget {
               // Actually, I should add a callback to HymnGridTile too if it was used in dynamic lists.
             },
             borderRadius: BorderRadius.circular(
-              defaultSize * 0.25,
+              context.radius(1.25),
             ),
             splashColor: colorScheme.primary.withAlpha(77),
             highlightColor: colorScheme.primary.withAlpha(26),
@@ -57,7 +56,7 @@ class HymnGridTile extends StatelessWidget {
                 hymn.number.toString(),
                 style: textTheme.titleMedium!.copyWith(
                   fontWeight: FontWeight.w600,
-                  fontSize: defaultSize * 0.9,
+                  fontSize: context.font(17.1),
                   color: colorScheme.onPrimary,
                 ),
               ),

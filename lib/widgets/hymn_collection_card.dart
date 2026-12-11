@@ -5,7 +5,7 @@ import 'package:donkiliw/models/hymn_collection.dart';
 import 'package:donkiliw/pages/hymn_page.dart';
 import 'package:donkiliw/pages/manage_collection_page.dart';
 import 'package:donkiliw/utils/database_helper.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 import 'package:donkiliw/widgets/empty_content_widget.dart';
 import 'package:donkiliw/widgets/hymn_tile.dart';
 import 'package:intl/intl.dart';
@@ -51,13 +51,11 @@ class _HymnCollectionCardState extends State<HymnCollectionCard> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    SizeConfig.init(context);
-    final defaultSize = SizeConfig.defaultSize;
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final textTheme = theme.textTheme;
-    final vh = SizeConfig.vh;
-    final vw = SizeConfig.vw;
+    final vh = context.vh;
+    final vw = context.vw;
     final hymns = widget.collection.hymns;
     final List<Hymn> uniqueHymns = [];
     final Set<String> seenGroups = {};
@@ -74,7 +72,7 @@ class _HymnCollectionCardState extends State<HymnCollectionCard> {
       shadowColor: theme.shadowColor.withAlpha(100),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(
-          defaultSize * .5,
+          context.radius(2.5),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -93,25 +91,25 @@ class _HymnCollectionCardState extends State<HymnCollectionCard> {
                   headerBuilder: (context, isExpanded) {
                     return ListTile(
                       contentPadding: EdgeInsetsDirectional.symmetric(
-                        horizontal: defaultSize * .5,
+                        horizontal: context.space(2.5),
                       ),
                       title: Text(
                         widget.collection.title!,
                         style: GoogleFonts.notoSans(
                           fontWeight: FontWeight.w600,
                           color: colorScheme.primary,
-                          fontSize: defaultSize * .9,
+                          fontSize: context.font(17.1),
                         ),
                       ),
                       subtitle: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           SizedBox(
-                            height: defaultSize * .25,
+                            height: context.space(1.25),
                           ),
                           Text(_formatDate(widget.collection.creationDate)),
                           Divider(
-                            endIndent: defaultSize * 7,
+                            endIndent: context.space(35),
                             thickness: 3,
                             color: colorScheme.surfaceContainerHighest,
                           ),
@@ -133,13 +131,13 @@ class _HymnCollectionCardState extends State<HymnCollectionCard> {
                           elevation: 0,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(
-                              defaultSize * .35,
+                              context.radius(1.75),
                             ),
                           ),
                         ),
                         icon: Icon(
                           Icons.play_circle_outline_rounded,
-                          size: defaultSize * 1.3,
+                          size: context.icon(6.5),
                           color: colorScheme.primary.withAlpha(150),
                         ),
                       ),
@@ -176,7 +174,7 @@ class _HymnCollectionCardState extends State<HymnCollectionCard> {
             Container(
               width: double.infinity,
               padding: EdgeInsets.symmetric(
-                horizontal: defaultSize * .55,
+                horizontal: context.space(2.75),
               ),
               decoration: BoxDecoration(
                 color: colorScheme.surface,
@@ -222,11 +220,12 @@ class _HymnCollectionCardState extends State<HymnCollectionCard> {
                           backgroundColor: colorScheme.errorContainer,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(
-                              defaultSize * .35,
+                              context.radius(1.75),
                             ),
                           ),
                         ),
                         onPressed: () {
+                          final toastFontSize = context.font(16.15);
                           _deleteCollection().then(
                             (_) {
                               widget.onRefresh?.call();
@@ -237,7 +236,7 @@ class _HymnCollectionCardState extends State<HymnCollectionCard> {
                                   l10n.collectionDeleted,
                                   style: textTheme.titleMedium!.copyWith(
                                     color: colorScheme.surface,
-                                    fontSize: defaultSize * .85,
+                                    fontSize: toastFontSize,
                                     fontWeight: FontWeight.w500,
                                   ),
                                   overflow: TextOverflow.ellipsis,
@@ -262,7 +261,7 @@ class _HymnCollectionCardState extends State<HymnCollectionCard> {
                         icon: Icon(
                           CupertinoIcons.delete_simple,
                           color: colorScheme.onErrorContainer,
-                          size: defaultSize,
+                          size: context.icon(5),
                         ),
                       ),
                     ],

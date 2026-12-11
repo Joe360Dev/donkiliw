@@ -6,7 +6,7 @@ import 'package:donkiliw/models/hymn_theme.dart';
 import 'package:donkiliw/pages/search_page.dart';
 import 'package:donkiliw/pages/theme_details_page.dart';
 import 'package:donkiliw/utils/database_helper.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 import 'package:donkiliw/widgets/dismissible_keyboard.dart';
 import 'package:donkiliw/widgets/future_builder_wrapper.dart';
 import 'package:donkiliw/widgets/hymn_book_tile.dart';
@@ -43,7 +43,6 @@ class _HomePageState extends State<HomePage>
 
   Widget _buildThematics(List<HymnTheme> hymnThemes) {
     final l10n = AppLocalizations.of(context)!;
-    final defaultSize = SizeConfig.defaultSize;
     final textTheme = Theme.of(context).textTheme;
     final colorScheme = Theme.of(context).colorScheme;
 
@@ -51,7 +50,7 @@ class _HomePageState extends State<HomePage>
       children: [
         Padding(
           padding: EdgeInsets.only(
-            left: defaultSize * .55,
+            left: context.space(2.75),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -61,7 +60,7 @@ class _HomePageState extends State<HomePage>
                 style: GoogleFonts.notoSans(
                   fontWeight: FontWeight.w600,
                   color: colorScheme.onSurface,
-                  fontSize: defaultSize,
+                  fontSize: context.font(19),
                 ),
               ),
               TextButton(
@@ -92,16 +91,16 @@ class _HomePageState extends State<HomePage>
           ),
         ),
         SizedBox(
-          height: defaultSize * .1,
+          height: context.space(0.5),
         ),
         // Thematics Cards
         SizedBox(
-          height: defaultSize * 3.5,
+          height: context.space(17.5),
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: hymnThemes.length,
             padding: EdgeInsets.symmetric(
-              horizontal: defaultSize * .55,
+              horizontal: context.space(2.75),
             ),
             separatorBuilder: (context, index) {
               return const SizedBox(width: 10);
@@ -122,14 +121,13 @@ class _HomePageState extends State<HomePage>
 
   Widget _buildHymnBooks(List<HymnBook> hymnBooks) {
     final l10n = AppLocalizations.of(context)!;
-    final defaultSize = SizeConfig.defaultSize;
     final colorScheme = Theme.of(context).colorScheme;
 
     return Column(
       children: [
         Padding(
           padding: EdgeInsets.only(
-            left: defaultSize * .55,
+            left: context.space(2.75),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -139,23 +137,23 @@ class _HomePageState extends State<HomePage>
                 style: GoogleFonts.notoSans(
                   fontWeight: FontWeight.w600,
                   color: colorScheme.onSurface,
-                  fontSize: defaultSize,
+                  fontSize: context.font(19),
                 ),
               ),
             ],
           ),
         ),
-        SizedBox(height: defaultSize * .1),
+        SizedBox(height: context.space(0.5)),
         // Grows with the number of books instead of a fixed 3-row height.
         GridView.count(
           crossAxisCount: 2,
           shrinkWrap: true,
           physics: NeverScrollableScrollPhysics(),
-          mainAxisSpacing: defaultSize * .8,
-          crossAxisSpacing: defaultSize * .8,
+          mainAxisSpacing: context.space(4),
+          crossAxisSpacing: context.space(4),
           padding: EdgeInsets.symmetric(
-            horizontal: defaultSize * .75,
-            vertical: defaultSize * .5,
+            horizontal: context.space(3.75),
+            vertical: context.space(2.5),
           ),
           childAspectRatio: 2 / 1.95,
           children: List.generate(
@@ -182,8 +180,6 @@ class _HomePageState extends State<HomePage>
     final l10n = AppLocalizations.of(context)!;
     super.build(context);
 
-    SizeConfig.init(context);
-    final defaultSize = SizeConfig.defaultSize;
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final textTheme = theme.textTheme;
@@ -201,17 +197,17 @@ class _HomePageState extends State<HomePage>
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.only(
                 bottomLeft: Radius.circular(
-                  defaultSize * 1.75,
+                  context.radius(8.75),
                 ),
                 bottomRight: Radius.circular(
-                  defaultSize * 1.75,
+                  context.radius(8.75),
                 ),
               ),
             ),
             flexibleSpace: SafeArea(
               child: Padding(
                 padding: EdgeInsets.symmetric(
-                  horizontal: defaultSize * 0.5,
+                  horizontal: context.space(2.5),
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -221,10 +217,10 @@ class _HomePageState extends State<HomePage>
                       style: GoogleFonts.notoSans(
                         fontWeight: FontWeight.w500,
                         color: colorScheme.onPrimary,
-                        fontSize: defaultSize,
+                        fontSize: context.font(19),
                       ),
                     ),
-                    SizedBox(height: defaultSize * 0.5),
+                    SizedBox(height: context.space(2.5)),
                     SearchBar(
                       onSubmitted: (query) {
                         Navigator.of(context).pushNamed(
@@ -253,12 +249,12 @@ class _HomePageState extends State<HomePage>
                       ),
                       constraints: BoxConstraints(
                         minHeight: kToolbarHeight * 0.85,
-                        maxWidth: SizeConfig.vw * 0.85,
+                        maxWidth: context.vw * 0.85,
                       ),
                       shape: WidgetStatePropertyAll(
                         RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(
-                            defaultSize * 0.3,
+                            context.radius(1.5),
                           ),
                         ),
                       ),
@@ -271,7 +267,7 @@ class _HomePageState extends State<HomePage>
               IconButton(
                 icon: Icon(
                   Icons.favorite_border,
-                  size: defaultSize * 1.5,
+                  size: context.icon(7.5),
                 ),
                 onPressed: () async {
                   // final dbHelper = DatabaseHelper();
@@ -285,7 +281,7 @@ class _HomePageState extends State<HomePage>
                   );
                 },
               ),
-              SizedBox(width: defaultSize * 0.25),
+              SizedBox(width: context.space(1.25)),
             ],
           ),
         ),
@@ -297,23 +293,23 @@ class _HomePageState extends State<HomePage>
 
               return SingleChildScrollView(
                 padding: EdgeInsets.symmetric(
-                  vertical: defaultSize * .6,
-                  // horizontal: defaultSize,
+                  vertical: context.space(3),
+                  // horizontal: context.space(5),
                 ),
                 child: Column(
                   children: [
                     // Thematics
                     _buildThematics(hymnThemes),
-                    SizedBox(height: defaultSize * 1.1),
+                    SizedBox(height: context.space(5.5)),
                     _buildHymnBooks(hymnBooks),
-                    SizedBox(height: defaultSize * .25),
+                    SizedBox(height: context.space(1.25)),
                     Divider(
                       color: colorScheme.onSurface.withAlpha(128),
                       thickness: .5,
-                      indent: defaultSize * 5,
-                      endIndent: defaultSize * 5,
+                      indent: context.space(25),
+                      endIndent: context.space(25),
                     ),
-                    SizedBox(height: defaultSize * .1),
+                    SizedBox(height: context.space(0.5)),
 
                     RichText(
                       text: TextSpan(
@@ -328,7 +324,7 @@ class _HomePageState extends State<HomePage>
                             style: GoogleFonts.notoSans(
                               fontWeight: FontWeight.w600,
                               color: colorScheme.primary,
-                              fontSize: defaultSize * .9,
+                              fontSize: context.font(17.1),
                               height: 1.5,
                             ),
                           ),
@@ -336,7 +332,7 @@ class _HomePageState extends State<HomePage>
                       ),
                       textAlign: TextAlign.center,
                     ),
-                    SizedBox(height: defaultSize * .3),
+                    SizedBox(height: context.space(1.5)),
                   ],
                 ),
               );

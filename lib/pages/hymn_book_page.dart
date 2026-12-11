@@ -5,7 +5,7 @@ import 'package:donkiliw/models/hymn.dart';
 import 'package:donkiliw/pages/search_page.dart';
 import 'package:donkiliw/utils/database_helper.dart';
 import 'package:donkiliw/utils/hymn_list_view_mode_num.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 import 'package:donkiliw/widgets/future_builder_wrapper.dart';
 import 'package:donkiliw/widgets/hymn_grid_tile.dart';
 import 'package:donkiliw/widgets/hymn_list_tile.dart';
@@ -69,21 +69,20 @@ class _HymnBookPageState extends State<HymnBookPage> {
   }
 
   Widget _buildHymnList(List<Hymn> hymns) {
-    final defaultSize = SizeConfig.defaultSize;
     switch (_listViewMode) {
       case HymnListViewModeNum.gridView:
         return GridView.builder(
           shrinkWrap: true,
           itemCount: hymns.length,
           gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-            maxCrossAxisExtent: defaultSize * 3.2,
-            crossAxisSpacing: defaultSize * .55,
-            mainAxisSpacing: defaultSize * .55,
+            maxCrossAxisExtent: context.space(16),
+            crossAxisSpacing: context.space(2.75),
+            mainAxisSpacing: context.space(2.75),
             childAspectRatio: 1.1 / 1,
           ),
           padding: EdgeInsets.symmetric(
-            horizontal: defaultSize * .55,
-            vertical: defaultSize * .55,
+            horizontal: context.space(2.75),
+            vertical: context.space(2.75),
           ),
           itemBuilder: (_, index) {
             final hymn = hymns[index];
@@ -99,11 +98,11 @@ class _HymnBookPageState extends State<HymnBookPage> {
           shrinkWrap: true,
           itemCount: hymns.length,
           separatorBuilder: (context, index) => SizedBox(
-            height: defaultSize * .5,
+            height: context.space(2.5),
           ),
           padding: EdgeInsets.symmetric(
-            vertical: defaultSize * .25,
-            horizontal: defaultSize * .25,
+            vertical: context.space(1.25),
+            horizontal: context.space(1.25),
           ),
           itemBuilder: (_, index) {
             final hymn = hymns[index];
@@ -133,8 +132,6 @@ class _HymnBookPageState extends State<HymnBookPage> {
 
   @override
   Widget build(BuildContext context) {
-    SizeConfig.init(context);
-    final defaultSize = SizeConfig.defaultSize;
     final textTheme = Theme.of(context).textTheme;
 
     final l10n = AppLocalizations.of(context)!;
@@ -149,7 +146,7 @@ class _HymnBookPageState extends State<HymnBookPage> {
           maxLines: 1,
           style: GoogleFonts.notoSans(
             fontWeight: FontWeight.bold,
-            fontSize: defaultSize * .9,
+            fontSize: context.font(17.1),
             textStyle: textTheme.titleMedium,
           ),
         ),
@@ -162,20 +159,20 @@ class _HymnBookPageState extends State<HymnBookPage> {
             },
             icon: Icon(
               Icons.search,
-              size: defaultSize * 1.5,
+              size: context.icon(7.5),
             ),
             padding: EdgeInsets.symmetric(
-              vertical: defaultSize * .25,
-              horizontal: defaultSize * .25,
+              vertical: context.space(1.25),
+              horizontal: context.space(1.25),
             ),
           ),
-          SizedBox(width: defaultSize * .5),
+          SizedBox(width: context.space(2.5)),
         ],
         bottom: PreferredSize(
-          preferredSize: Size.fromHeight(defaultSize * 2),
+          preferredSize: Size.fromHeight(context.space(10)),
           child: Container(
             padding: EdgeInsets.symmetric(
-              vertical: defaultSize * .25,
+              vertical: context.space(1.25),
             ),
             child: SegmentedButton<HymnListViewModeNum>(
               segments: <ButtonSegment<HymnListViewModeNum>>[
@@ -185,7 +182,7 @@ class _HymnBookPageState extends State<HymnBookPage> {
                     l10n.number,
                     style: GoogleFonts.notoSans(
                       fontWeight: FontWeight.w500,
-                      fontSize: defaultSize * .65,
+                      fontSize: context.font(12.35),
                       textStyle: textTheme.titleMedium,
                     ),
                   ),
@@ -199,7 +196,7 @@ class _HymnBookPageState extends State<HymnBookPage> {
                       '${l10n.title} 1-$value',
                       style: GoogleFonts.notoSans(
                         fontWeight: FontWeight.w500,
-                        fontSize: defaultSize * .65,
+                        fontSize: context.font(12.35),
                         textStyle: textTheme.titleMedium,
                       ),
                     ),
@@ -212,7 +209,7 @@ class _HymnBookPageState extends State<HymnBookPage> {
                     '${l10n.title} A-Z',
                     style: GoogleFonts.notoSans(
                       fontWeight: FontWeight.w500,
-                      fontSize: defaultSize * .65,
+                      fontSize: context.font(12.35),
                       textStyle: textTheme.titleMedium,
                     ),
                   ),

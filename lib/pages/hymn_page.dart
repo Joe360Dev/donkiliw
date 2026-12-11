@@ -2,7 +2,7 @@ import 'package:donkiliw/models/hymn.dart';
 import 'package:donkiliw/models/section.dart';
 import 'package:donkiliw/providers/settings_provider.dart';
 import 'package:donkiliw/utils/database_helper.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 import 'package:donkiliw/widgets/future_builder_wrapper.dart';
 import 'package:donkiliw/widgets/hymn_actions_bottom_sheet.dart';
 import 'package:donkiliw/widgets/hymn_section_widget.dart';
@@ -135,8 +135,6 @@ class _HymnPageState extends State<HymnPage> {
 
   @override
   Widget build(BuildContext context) {
-    SizeConfig.init(context);
-    final defaultSize = SizeConfig.defaultSize;
     final ColorScheme colorScheme = Theme.of(context).colorScheme;
     final TextTheme textTheme = Theme.of(context).textTheme;
 
@@ -157,7 +155,7 @@ class _HymnPageState extends State<HymnPage> {
               maxLines: 1,
               style: GoogleFonts.notoSans(
                 fontWeight: FontWeight.bold,
-                fontSize: defaultSize,
+                fontSize: context.font(19),
                 textStyle: textTheme.titleMedium,
               ),
             );
@@ -174,14 +172,14 @@ class _HymnPageState extends State<HymnPage> {
             },
             icon: Icon(
               Icons.format_size,
-              size: defaultSize * 1.5,
+              size: context.icon(7.5),
             ),
           ),
-          SizedBox(width: defaultSize * .5),
+          SizedBox(width: context.space(2.5)),
         ],
         bottom: PreferredSize(
           preferredSize: Size.fromHeight(
-            defaultSize,
+            context.space(5),
           ),
           child: FutureBuilder<List<Hymn>>(
             future: _groupFuture,
@@ -195,16 +193,16 @@ class _HymnPageState extends State<HymnPage> {
                   Text(
                     '${hymn.bookName} No. ${hymn.number}',
                     style: GoogleFonts.notoSans(
-                      fontSize: defaultSize * .9,
+                      fontSize: context.font(17.1),
                       fontWeight: FontWeight.w500,
                       color: colorScheme.primary,
                     ),
                   ),
                   if (anyLiked) ...[
-                    SizedBox(width: defaultSize * .5),
+                    SizedBox(width: context.space(2.5)),
                     Icon(
                       Icons.favorite,
-                      size: defaultSize,
+                      size: context.icon(5),
                       color: colorScheme.primary,
                     ),
                   ],
@@ -228,8 +226,8 @@ class _HymnPageState extends State<HymnPage> {
             builder: (group) {
               return ListView.builder(
                 padding: EdgeInsets.symmetric(
-                  horizontal: defaultSize,
-                  vertical: defaultSize * .5,
+                  horizontal: context.space(5),
+                  vertical: context.space(2.5),
                 ),
                 itemCount: group.length,
                 itemBuilder: (context, idx) {
@@ -242,7 +240,7 @@ class _HymnPageState extends State<HymnPage> {
                       if (group.length > 1)
                         Padding(
                           padding: EdgeInsets.only(
-                            bottom: defaultSize * .5,
+                            bottom: context.space(2.5),
                           ),
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.center,
@@ -251,20 +249,20 @@ class _HymnPageState extends State<HymnPage> {
                                 child: Text(
                                   hymn.title,
                                   style: GoogleFonts.notoSans(
-                                    fontSize: defaultSize * .9,
+                                    fontSize: context.font(17.1),
                                     fontWeight: FontWeight.w600,
                                     color: colorScheme.primary,
                                   ),
                                 ),
                               ),
-                              SizedBox(width: defaultSize * .25),
+                              SizedBox(width: context.space(1.25)),
                               InkWell(
                                 onTap: () {
                                   _showBottomSheet(context, hymn);
                                 },
                                 child: Icon(
                                   Icons.more_horiz_rounded,
-                                  size: defaultSize,
+                                  size: context.icon(5),
                                   color: colorScheme.secondary.withAlpha(200),
                                 ),
                               ),
