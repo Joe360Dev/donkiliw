@@ -145,17 +145,28 @@ class _HomePageState extends State<HomePage>
         ),
         SizedBox(height: context.space(0.5)),
         // Grows with the number of books instead of a fixed 3-row height.
-        GridView.count(
-          crossAxisCount: 2,
+        // Phones keep 2 columns; tablets fit as many ~220 pt covers as the
+        // width allows (4 in portrait, 5 in landscape).
+        GridView(
           shrinkWrap: true,
           physics: NeverScrollableScrollPhysics(),
-          mainAxisSpacing: context.space(4),
-          crossAxisSpacing: context.space(4),
           padding: EdgeInsets.symmetric(
             horizontal: context.space(3.75),
             vertical: context.space(2.5),
           ),
-          childAspectRatio: 2 / 1.95,
+          gridDelegate: context.isTablet
+              ? SliverGridDelegateWithMaxCrossAxisExtent(
+                  maxCrossAxisExtent: 220,
+                  mainAxisSpacing: context.space(4),
+                  crossAxisSpacing: context.space(4),
+                  childAspectRatio: 2 / 1.95,
+                )
+              : SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  mainAxisSpacing: context.space(4),
+                  crossAxisSpacing: context.space(4),
+                  childAspectRatio: 2 / 1.95,
+                ),
           children: List.generate(
             hymnBooks.length,
             (index) {
@@ -249,7 +260,9 @@ class _HomePageState extends State<HomePage>
                       ),
                       constraints: BoxConstraints(
                         minHeight: kToolbarHeight * 0.85,
-                        maxWidth: context.vw * 0.85,
+                        // A phone-width search bar reads better than one
+                        // spanning a whole tablet.
+                        maxWidth: context.isTablet ? 560 : context.vw * 0.85,
                       ),
                       shape: WidgetStatePropertyAll(
                         RoundedRectangleBorder(

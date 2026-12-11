@@ -14,9 +14,15 @@ import 'package:donkiliw/utils/size_x.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  SystemChrome.setPreferredOrientations([
-    DeviceOrientation.portraitUp,
-  ]);
+  // Phones stay in portrait; tablets and desktops may rotate freely.
+  final view = WidgetsBinding.instance.platformDispatcher.views.first;
+  final shortestSide =
+      (view.physicalSize / view.devicePixelRatio).shortestSide;
+  if (shortestSide < SizeX.tabletMinSide) {
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+    ]);
+  }
   runApp(const MyApp());
 }
 
