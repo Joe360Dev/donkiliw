@@ -9,6 +9,7 @@ import 'package:toastification/toastification.dart';
 import 'package:upgrader/upgrader.dart';
 import 'package:flutter/services.dart';
 import 'package:donkiliw/l10n/app_localizations.dart';
+import 'package:donkiliw/utils/fallback_localizations.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -57,6 +58,8 @@ class MyApp extends StatelessWidget {
                 GlobalMaterialLocalizations.delegate,
                 GlobalWidgetsLocalizations.delegate,
                 GlobalCupertinoLocalizations.delegate,
+                FallbackMaterialLocalizationsDelegate(),
+                FallbackCupertinoLocalizationsDelegate(),
               ],
               routes: PageRouter.routes,
               onGenerateRoute: PageRouter.onGenerateRoute,
@@ -65,7 +68,6 @@ class MyApp extends StatelessWidget {
                   countryCode: locale.countryCode,
                   languageCode: locale.languageCode,
                   debugLogging: false,
-                  debugDisplayAlways: true, // Forces dialog
                 ),
                 child: const MainPage(),
               ),

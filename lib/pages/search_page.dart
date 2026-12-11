@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:donkiliw/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -25,6 +27,8 @@ class _SearchPageState extends State<SearchPage> {
   late Future<Map<String, List<Hymn>>> _searchResultsFuture;
   final TextEditingController _searchController = TextEditingController();
   final ValueNotifier<int?> _resultCount = ValueNotifier(null);
+  Timer? _debounce;
+  int _searchId = 0;
 
   @override
   void initState() {
@@ -34,22 +38,32 @@ class _SearchPageState extends State<SearchPage> {
   }
 
   Future<Map<String, List<Hymn>>> _searchHymns(String query) async {
+    final searchId = ++_searchId;
     final dbHelper = DatabaseHelper();
     final searchResults = await dbHelper.searchHymns(query);
-    int count = 0;
-    searchResults.forEach((key, hl) => count += hl.length);
-    _resultCount.value = count;
+    // A slower, older search must not overwrite the count of a newer one.
+    if (searchId == _searchId && mounted) {
+      int count = 0;
+      searchResults.forEach((key, hl) => count += hl.length);
+      _resultCount.value = count;
+    }
     return searchResults;
   }
 
   void _onSearchChanged(String value) {
-    setState(() {
-      _searchResultsFuture = _searchHymns(value);
+    // Wait for a short pause in typing instead of querying on every key.
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 250), () {
+      if (!mounted) return;
+      setState(() {
+        _searchResultsFuture = _searchHymns(value);
+      });
     });
   }
 
   @override
   void dispose() {
+    _debounce?.cancel();
     _searchController.dispose();
     _resultCount.dispose();
     super.dispose();

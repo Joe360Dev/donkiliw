@@ -11,6 +11,7 @@ import 'package:donkiliw/models/hymn_book.dart';
 import 'package:donkiliw/models/section.dart';
 import 'package:donkiliw/models/phrase.dart';
 import 'package:donkiliw/models/hymn_collection.dart';
+import 'package:donkiliw/utils/search_normalizer.dart';
 
 class DatabaseHelper {
   static final DatabaseHelper _instance = DatabaseHelper._internal();
@@ -152,22 +153,20 @@ class DatabaseHelper {
 
   Future<Map<String, List<Hymn>>> searchHymns(String query) async {
     final db = await database;
-    final lowerQuery = query.toLowerCase().trim();
+    final normalized = normalizeForSearch(query);
 
+    // search_text is the hymn's title, first line, reference and lyrics,
+    // lower-cased and folded at build time, so one LIKE covers everything
+    // (SQLite's LOWER/LIKE only fold ASCII, which missed Ɛ, Ɔ, Ɲ...).
     final results = await db.rawQuery(
       '''
-    SELECT DISTINCT h.*, hb.name AS book_name
+    SELECT h.*, hb.name AS book_name
     FROM hymn h
     LEFT JOIN hymn_book hb ON h.hymn_book_id = hb.id
-    LEFT JOIN section s ON s.hymn_id = h.id
-    LEFT JOIN phrase p ON p.section_id = s.id
-    WHERE LOWER(h.title) LIKE ? 
-       OR LOWER(h.first_line) LIKE ? 
-       OR LOWER(h.other_reference) LIKE ?
-       OR LOWER(p.content) LIKE ?
-    ORDER BY id
+    WHERE h.search_text LIKE ?
+    ORDER BY hb.id, h.hymn_number, h.id
     ''',
-      ['%$lowerQuery%', '%$lowerQuery%', '%$lowerQuery%', '%$lowerQuery%'],
+      ['%$normalized%'],
     );
 
     final groupedHymns = <String, List<Hymn>>{};
@@ -331,23 +330,26 @@ class DatabaseHelper {
       'section',
       where: 'hymn_id = ?',
       whereArgs: [hymnId],
+      orderBy: 'sequence ASC',
     );
+
+    // All phrases of the hymn in one query instead of one per section.
+    final phraseMaps = await db.rawQuery('''
+      SELECT p.* FROM phrase p
+      JOIN section s ON p.section_id = s.id
+      WHERE s.hymn_id = ?
+      ORDER BY p.section_id, p.sequence
+    ''', [hymnId]);
+    final phrasesBySection = <int, List<Phrase>>{};
+    for (final map in phraseMaps) {
+      phrasesBySection
+          .putIfAbsent(map['section_id'] as int, () => [])
+          .add(Phrase.fromMap(map));
+    }
 
     for (var sectionMap in sectionMaps) {
       final section = Section.fromMap(sectionMap);
-
-      final phraseMaps = await db.query(
-        'phrase',
-        where: 'section_id = ?',
-        whereArgs: [section.id],
-      );
-
-      section.phrases = List.generate(
-        phraseMaps.length,
-        (index) => Phrase.fromMap(
-          phraseMaps[index],
-        ),
-      );
+      section.phrases = phrasesBySection[section.id] ?? [];
       hymn.sections.add(section);
     }
 
@@ -401,6 +403,22 @@ class DatabaseHelper {
     }).toList();
   }
 
+  /// Book name and number of a hymn, the stable keys used by user_db.
+  Future<({String bookName, int number})> _hymnKey(int hymnId) async {
+    final db = await database;
+    final rows = await db.query(
+      'hymn',
+      columns: ['book_name', 'hymn_number'],
+      where: 'id = ?',
+      whereArgs: [hymnId],
+    );
+    if (rows.isEmpty) throw Exception('Hymn $hymnId not found');
+    return (
+      bookName: rows.first['book_name'] as String,
+      number: rows.first['hymn_number'] as int,
+    );
+  }
+
   // hymn like methods
   Future<void> toggleHymnLike(int hymnId, bool isCurrentlyLiked) async {
     if (isCurrentlyLiked) {
@@ -412,7 +430,7 @@ class DatabaseHelper {
 
   Future<void> likeHymn(int hymnId) async {
     final db = await database;
-    final hymn = await getHymnData(hymnId);
+    final hymn = await _hymnKey(hymnId);
     await db.insert(
       'user_db.favorite_hymn',
       {
@@ -425,7 +443,7 @@ class DatabaseHelper {
 
   Future<void> unlikeHymn(int hymnId) async {
     final db = await database;
-    final hymn = await getHymnData(hymnId);
+    final hymn = await _hymnKey(hymnId);
     await db.delete(
       'user_db.favorite_hymn',
       where: 'book_name = ? AND hymn_number = ?',
@@ -580,17 +598,26 @@ class DatabaseHelper {
 
   Future<void> deleteCollection(int id) async {
     final db = await database;
-    await db.delete(
-      'user_db.hymn_collection',
-      where: 'id = ?',
-      whereArgs: [id],
-    );
+    // Foreign keys are off in SQLite by default (and can't span the attached
+    // user_db), so ON DELETE CASCADE never runs: remove the hymn links too.
+    await db.transaction((txn) async {
+      await txn.delete(
+        'user_db.hymn_collection_join',
+        where: 'collection_id = ?',
+        whereArgs: [id],
+      );
+      await txn.delete(
+        'user_db.hymn_collection',
+        where: 'id = ?',
+        whereArgs: [id],
+      );
+    });
   }
 
   // Junction Table Operations
   Future<void> addHymnToCollection(int hymnId, int collectionId) async {
     final db = await database;
-    final hymn = await getHymnData(hymnId);
+    final hymn = await _hymnKey(hymnId);
 
     final result = await db.rawQuery(
       'SELECT MAX(order_index) as max_index FROM user_db.hymn_collection_join WHERE collection_id = ?',
@@ -615,7 +642,7 @@ class DatabaseHelper {
 
   Future<void> removeHymnFromCollection(int hymnId, int collectionId) async {
     final db = await database;
-    final hymn = await getHymnData(hymnId);
+    final hymn = await _hymnKey(hymnId);
     await db.delete(
       'user_db.hymn_collection_join',
       where: 'collection_id = ? AND book_name = ? AND hymn_number = ?',
@@ -640,14 +667,16 @@ class DatabaseHelper {
     List<Hymn> hymns,
   ) async {
     final db = await database;
+    final batch = db.batch();
     for (int i = 0; i < hymns.length; i++) {
-      await db.update(
+      batch.update(
         'user_db.hymn_collection_join',
         {'order_index': i},
         where: 'collection_id = ? AND book_name = ? AND hymn_number = ?',
         whereArgs: [collectionId, hymns[i].bookName, hymns[i].number],
       );
     }
+    await batch.commit(noResult: true);
   }
 
   // hymn section methods

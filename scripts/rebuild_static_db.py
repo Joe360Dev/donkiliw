@@ -82,6 +82,34 @@ THEMATIC_MAPPINGS = {
 }
 
 
+# Must match normalizeForSearch() in lib/utils/search_normalizer.dart.
+SEARCH_FOLD = {
+    'ε': 'ɛ', 'ↄ': 'ɔ', 'ɳ': 'ɲ', 'ı': 'i',
+    '’': "'", '‘': "'", '\u00a0': ' ',
+    'à': 'a', 'á': 'a', 'â': 'a', 'é': 'e', 'è': 'e', 'ê': 'e', 'ë': 'e',
+    'í': 'i', 'î': 'i', 'ï': 'i', 'ó': 'o', 'ô': 'o', 'ú': 'u', 'û': 'u', 'ç': 'c',
+    'а': 'a', 'е': 'e', 'о': 'o', 'к': 'k',
+}
+
+
+def normalize_for_search(text):
+    text = text.lower()
+    text = ''.join(SEARCH_FOLD.get(c, c) for c in text)
+    return re.sub(r'\s+', ' ', text).strip()
+
+
+def fill_search_text(cursor):
+    """One lower-cased, folded text per hymn so search is a single LIKE."""
+    rows = cursor.execute('''
+        SELECT h.id, h.title, h.first_line, h.other_reference,
+               (SELECT group_concat(p.content, ' ') FROM section s
+                JOIN phrase p ON p.section_id = s.id WHERE s.hymn_id = h.id)
+        FROM hymn h''').fetchall()
+    for hymn_id, *parts in rows:
+        text = normalize_for_search(' '.join(p for p in parts if p))
+        cursor.execute('UPDATE hymn SET search_text = ? WHERE id = ?', (text, hymn_id))
+
+
 def rebuild_db():
     if not os.path.exists('assets/databases'):
         os.makedirs('assets/databases')
@@ -121,6 +149,7 @@ def rebuild_db():
             title TEXT NOT NULL,
             first_line TEXT,
             other_reference TEXT,
+            search_text TEXT,
             FOREIGN KEY (hymn_book_id) REFERENCES hymn_book(id)
         );
 
@@ -284,7 +313,9 @@ def rebuild_db():
                         ''', (section_id, cleaned_p, phrase_seq, repeat_count))
                         phrase_seq += 1
 
+    fill_search_text(cursor)
     conn.commit()
+    cursor.execute('VACUUM')
     conn.close()
     print(f"Successfully rebuilt {DB_PATH}")
 

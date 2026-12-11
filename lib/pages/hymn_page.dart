@@ -31,7 +31,10 @@ class _HymnPageState extends State<HymnPage> {
   double _fontSize = 16.0;
   late PageController _pageController;
   late List<List<Hymn>> _groupedHymns;
-  late Future<List<Hymn>> _groupFuture;
+  // One future per page: PageView builds the neighbouring pages too, and
+  // sharing a single future made them show the current hymn while swiping.
+  final Map<int, Future<List<Hymn>>> _groupFutures = {};
+  Future<List<Hymn>> get _groupFuture => _groupFutureAt(_currentIndex);
 
   @override
   void initState() {
@@ -41,7 +44,6 @@ class _HymnPageState extends State<HymnPage> {
     _fontSize = settings.fontSize;
 
     _groupHymns();
-    _loadGroupData();
   }
 
   void _groupHymns() {
@@ -83,12 +85,14 @@ class _HymnPageState extends State<HymnPage> {
     super.dispose();
   }
 
-  void _loadGroupData() {
-    final dbHelper = DatabaseHelper();
-    final group = _groupedHymns[_currentIndex];
-
-    // We fetch full data for all hymns in the group
-    _groupFuture = Future.wait(group.map((h) => dbHelper.getHymnData(h.id!)));
+  Future<List<Hymn>> _groupFutureAt(int index) {
+    return _groupFutures.putIfAbsent(index, () {
+      final dbHelper = DatabaseHelper();
+      // We fetch full data for all hymns in the group
+      return Future.wait(
+        _groupedHymns[index].map((h) => dbHelper.getHymnData(h.id!)),
+      );
+    });
   }
 
   List<Section> _getHymnSections(Hymn hymn) {
@@ -216,12 +220,11 @@ class _HymnPageState extends State<HymnPage> {
         onPageChanged: (index) {
           setState(() {
             _currentIndex = index;
-            _loadGroupData();
           });
         },
         itemBuilder: (context, index) {
           return FutureBuilderWrapper<List<Hymn>>(
-            future: _groupFuture,
+            future: _groupFutureAt(index),
             builder: (group) {
               return ListView.builder(
                 padding: EdgeInsets.symmetric(
