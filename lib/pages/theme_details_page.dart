@@ -4,7 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:donkiliw/models/hymn.dart';
 import 'package:donkiliw/models/hymn_theme.dart';
 import 'package:donkiliw/utils/database_helper.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 import 'package:donkiliw/widgets/future_builder_wrapper.dart';
 import 'package:donkiliw/widgets/hymn_list_tile.dart';
 import 'package:donkiliw/l10n/app_localizations.dart';
@@ -15,8 +15,7 @@ class ThemeDetailsPage extends StatefulWidget {
   final int? hymnThemeId;
 
   @override
-  State<ThemeDetailsPage> createState() =>
-      _ThemeDetailsPageState();
+  State<ThemeDetailsPage> createState() => _ThemeDetailsPageState();
 }
 
 class _ThemeDetailsPageState extends State<ThemeDetailsPage>
@@ -30,8 +29,7 @@ class _ThemeDetailsPageState extends State<ThemeDetailsPage>
 
   @override
   void initState() {
-    _selectedHymnTheme =
-        widget.hymnThemeId ?? _selectedHymnTheme;
+    _selectedHymnTheme = widget.hymnThemeId ?? _selectedHymnTheme;
     super.initState();
     _loadHymnThemes();
     _loadThemeHymns();
@@ -54,8 +52,6 @@ class _ThemeDetailsPageState extends State<ThemeDetailsPage>
     final l10n = AppLocalizations.of(context)!;
     super.build(context);
 
-    SizeConfig.init(context);
-    final defaultSize = SizeConfig.defaultSize;
     final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(
@@ -65,14 +61,14 @@ class _ThemeDetailsPageState extends State<ThemeDetailsPage>
         title: Text(
           l10n.exploreByTheme,
           style: GoogleFonts.notoSans().copyWith(
-            fontSize: defaultSize,
+            fontSize: context.font(19),
             fontWeight: FontWeight.w600,
           ),
         ),
         bottom: PreferredSize(
-          preferredSize: Size.fromHeight(defaultSize * 2.7),
+          preferredSize: Size.fromHeight(context.space(13.5)),
           child: Container(
-            height: defaultSize * 2.7,
+            height: context.space(13.5),
             color: colorScheme.surface,
             child: FutureBuilderWrapper(
               dense: true,
@@ -83,24 +79,22 @@ class _ThemeDetailsPageState extends State<ThemeDetailsPage>
                   scrollDirection: Axis.horizontal,
                   itemCount: hymnThemes.length,
                   padding: EdgeInsets.symmetric(
-                    horizontal: defaultSize * .5,
+                    horizontal: context.space(2.5),
                   ),
                   separatorBuilder: (context, index) {
                     return const SizedBox(width: 10);
                   },
                   itemBuilder: (context, index) {
                     final hymnTheme = hymnThemes[index];
-                    final isSelected =
-                        _selectedHymnTheme == hymnTheme.id;
+                    final isSelected = _selectedHymnTheme == hymnTheme.id;
                     return FilterChip(
                       showCheckmark: false,
                       padding: EdgeInsets.all(
-                        defaultSize * .5,
+                        context.space(2.5),
                       ),
                       selected: isSelected,
                       selectedColor: colorScheme.primary,
-                      backgroundColor:
-                          colorScheme.surfaceContainerLow,
+                      backgroundColor: colorScheme.surfaceContainerLow,
                       avatar: SvgPicture.asset(
                         'assets/svg_icons/${hymnTheme.iconName}',
                         colorFilter: ColorFilter.mode(
@@ -114,9 +108,7 @@ class _ThemeDetailsPageState extends State<ThemeDetailsPage>
                         hymnTheme.name,
                         style: GoogleFonts.notoSans().copyWith(
                           fontWeight: FontWeight.w600,
-                          color: isSelected
-                              ? colorScheme.onPrimary
-                              : null,
+                          color: isSelected ? colorScheme.onPrimary : null,
                         ),
                       ),
                       onSelected: (bool value) {
@@ -139,11 +131,11 @@ class _ThemeDetailsPageState extends State<ThemeDetailsPage>
           return ListView.separated(
             itemCount: hymns.length,
             padding: EdgeInsets.symmetric(
-              horizontal: defaultSize * .5,
-              vertical: defaultSize * .3,
+              horizontal: context.space(2.5),
+              vertical: context.space(1.5),
             ),
             separatorBuilder: (_, index) => SizedBox(
-              height: defaultSize * .25,
+              height: context.space(1.25),
             ),
             itemBuilder: (context, index) {
               final hymn = hymns[index];

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:donkiliw/models/section.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 
 class HymnSectionWidget extends StatelessWidget {
   const HymnSectionWidget({
@@ -17,8 +17,6 @@ class HymnSectionWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    SizeConfig.init(context);
-    final defaultSize = SizeConfig.defaultSize;
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final bool isRefrain = section.sectionType == 'refrain';
@@ -27,8 +25,8 @@ class HymnSectionWidget extends StatelessWidget {
       return isMultiTitle
           ? Padding(
               padding: EdgeInsets.only(
-                top: section.sequence == 1 ? 0 : defaultSize * .25,
-                bottom: defaultSize * .5,
+                top: section.sequence == 1 ? 0 : context.space(1.25),
+                bottom: context.space(2.5),
               ),
               child: Text(
                 section.phrases.first.content,
@@ -43,18 +41,18 @@ class HymnSectionWidget extends StatelessWidget {
 
     return Container(
       margin: EdgeInsets.only(
-        left: isRefrain ? defaultSize * .75 : 0,
-        bottom: defaultSize,
+        left: isRefrain ? context.space(3.75) : 0,
+        bottom: context.space(5),
       ),
       padding: EdgeInsets.only(
-        left: isRefrain ? defaultSize * .5 : 0,
+        left: isRefrain ? context.space(2.5) : 0,
       ),
       decoration: BoxDecoration(
         border: Border(
           left: isRefrain
               ? BorderSide(
                   color: colorScheme.secondary,
-                  width: defaultSize * .25,
+                  width: context.space(1.25),
                 )
               : BorderSide.none,
         ),

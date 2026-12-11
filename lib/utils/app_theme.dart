@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 
 class AppTheme {
   static const Color primaryColor = Color(0xFFCD853F); // Peru
@@ -13,9 +13,6 @@ class AppTheme {
   });
 
   ThemeData _buildBaseTheme() {
-    SizeConfig.init(context);
-    final defaultSize = SizeConfig.defaultSize;
-
     return ThemeData(
       useMaterial3: true,
       colorScheme: ColorScheme.fromSeed(
@@ -27,12 +24,12 @@ class AppTheme {
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(defaultSize * .25),
+            borderRadius: BorderRadius.circular(context.radius(1.25)),
           ),
         ),
       ),
       sliderTheme: SliderThemeData(
-        trackHeight: defaultSize * .5,
+        trackHeight: context.space(2.5),
       ),
     );
   }

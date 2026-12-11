@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:donkiliw/models/hymn.dart';
 import 'package:donkiliw/pages/hymn_page.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 
 class HymnListTile extends StatelessWidget {
   const HymnListTile({
@@ -20,8 +20,6 @@ class HymnListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    SizeConfig.init(context);
-    final defaultSize = SizeConfig.defaultSize;
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
@@ -38,19 +36,19 @@ class HymnListTile extends StatelessWidget {
         );
       },
       contentPadding: EdgeInsets.only(
-        left: defaultSize * .5,
+        left: context.space(2.5),
       ),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(
-          defaultSize * .25,
+          context.radius(1.25),
         ),
       ),
       leading: Container(
-        height: defaultSize * 2,
-        width: defaultSize * 2.1,
+        height: context.space(10),
+        width: context.space(10.5),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(
-            defaultSize * .15,
+            context.radius(0.75),
           ),
           border: Border.all(
             color: colorScheme.outlineVariant,
@@ -62,14 +60,14 @@ class HymnListTile extends StatelessWidget {
           style: GoogleFonts.notoSans(
             color: colorScheme.primary,
             fontWeight: FontWeight.w600,
-            fontSize: defaultSize * .8,
+            fontSize: context.font(15.2),
           ),
         ),
       ),
       title: Text(
         hymn.title,
         style: GoogleFonts.notoSans(
-          fontSize: defaultSize * .8,
+          fontSize: context.font(15.2),
           fontWeight: FontWeight.w600,
           height: 1.5,
         ),
@@ -86,7 +84,7 @@ class HymnListTile extends StatelessWidget {
       trailing: IconButton(
         icon: Icon(
           Icons.more_horiz_rounded,
-          size: defaultSize,
+          size: context.icon(5),
           color: colorScheme.secondary.withAlpha(150),
         ),
         onPressed: onActionTap,

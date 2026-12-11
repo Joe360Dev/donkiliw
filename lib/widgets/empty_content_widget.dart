@@ -2,7 +2,7 @@ import 'package:donkiliw/l10n/app_localizations.dart';
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 
 class EmptyContentWidget extends StatelessWidget {
   const EmptyContentWidget({
@@ -16,17 +16,15 @@ class EmptyContentWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    SizeConfig.init(context);
-    final defaultSize = SizeConfig.defaultSize;
     final colorScheme = Theme.of(context).colorScheme;
 
     return Center(
       child: Padding(
-        padding: EdgeInsets.all(defaultSize),
+        padding: EdgeInsets.all(context.space(5)),
         child: Text(
           emptyText ?? l10n.emptyText,
           style: GoogleFonts.notoSans().copyWith(
-            fontSize: defaultSize * 0.75,
+            fontSize: context.font(14.25),
             fontWeight: FontWeight.w500,
             color: colorScheme.onSurface.withAlpha(180),
           ),

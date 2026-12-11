@@ -1,7 +1,7 @@
 import 'package:donkiliw/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:toastification/toastification.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -78,8 +78,6 @@ class _AboutPageState extends State<AboutPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    SizeConfig.init(context);
-    final defaultSize = SizeConfig.defaultSize;
     final textTheme = Theme.of(context).textTheme;
     final colorScheme = Theme.of(context).colorScheme;
 
@@ -89,7 +87,7 @@ class _AboutPageState extends State<AboutPage> {
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(
-          defaultSize * .75,
+          context.space(3.75),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -99,25 +97,23 @@ class _AboutPageState extends State<AboutPage> {
                 children: [
                   Container(
                     margin: EdgeInsets.only(
-                      bottom: defaultSize * .5,
+                      bottom: context.space(2.5),
                     ),
                     child: Icon(
                       Icons.music_note,
-                      size: defaultSize * 3.5,
+                      size: context.icon(17.5),
                       color: colorScheme.primary,
                     ),
                   ),
                   Text(
-                    _appName.isNotEmpty
-                        ? _appName
-                        : l10n.appName,
+                    _appName.isNotEmpty ? _appName : l10n.appName,
                     style: textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: colorScheme.primary,
                     ),
                   ),
                   SizedBox(
-                    height: defaultSize * .25,
+                    height: context.space(1.25),
                   ),
                   Text(
                     l10n.versionNumber(_version),
@@ -129,7 +125,7 @@ class _AboutPageState extends State<AboutPage> {
               ),
             ),
             SizedBox(
-              height: defaultSize * .75,
+              height: context.space(3.75),
             ),
             Text(
               l10n.description,
@@ -138,14 +134,14 @@ class _AboutPageState extends State<AboutPage> {
               ),
             ),
             SizedBox(
-              height: defaultSize * .5,
+              height: context.space(2.5),
             ),
             Text(
               l10n.appDescription(_appName),
               textAlign: TextAlign.justify,
             ),
             SizedBox(
-              height: defaultSize * .75,
+              height: context.space(3.75),
             ),
             Text(
               l10n.developer,
@@ -154,7 +150,7 @@ class _AboutPageState extends State<AboutPage> {
               ),
             ),
             SizedBox(
-              height: defaultSize * .5,
+              height: context.space(2.5),
             ),
             Text(
               'Joe360Dev',
@@ -167,10 +163,10 @@ class _AboutPageState extends State<AboutPage> {
               l10n.developerDescription,
             ),
             SizedBox(
-              height: defaultSize * .75,
+              height: context.space(3.75),
             ),
             SizedBox(
-              height: defaultSize * .5,
+              height: context.space(2.5),
             ),
             Text(
               l10n.supports,
@@ -179,13 +175,13 @@ class _AboutPageState extends State<AboutPage> {
               ),
             ),
             SizedBox(
-              height: defaultSize * .5,
+              height: context.space(2.5),
             ),
             Text(
               l10n.supportsDescription,
             ),
             SizedBox(
-              height: defaultSize * .75,
+              height: context.space(3.75),
             ),
             Text(
               l10n.contact,
@@ -194,7 +190,7 @@ class _AboutPageState extends State<AboutPage> {
               ),
             ),
             SizedBox(
-              height: defaultSize * .5,
+              height: context.space(2.5),
             ),
             GestureDetector(
               onTap: _launchEmail,
@@ -207,7 +203,7 @@ class _AboutPageState extends State<AboutPage> {
               ),
             ),
             SizedBox(
-              height: defaultSize * .5,
+              height: context.space(2.5),
             ),
             Text(
               l10n.contactDescription,

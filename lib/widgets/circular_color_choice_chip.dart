@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 
 class CircularColorChoiceChip extends StatelessWidget {
   const CircularColorChoiceChip({
@@ -14,9 +14,6 @@ class CircularColorChoiceChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    SizeConfig.init(context);
-    final defaultSize = SizeConfig.defaultSize;
-
     return ChoiceChip(
       onSelected: onSelected,
       selected: isSelected,
@@ -25,7 +22,7 @@ class CircularColorChoiceChip extends StatelessWidget {
       padding: EdgeInsets.all(.5),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(
-          defaultSize,
+          context.radius(5),
         ),
         side: BorderSide(
           color: isSelected ? color : Colors.grey,
@@ -34,11 +31,11 @@ class CircularColorChoiceChip extends StatelessWidget {
       ),
       label: CircleAvatar(
         backgroundColor: color,
-        radius: defaultSize,
+        radius: context.space(5),
         child: isSelected
             ? Icon(
                 Icons.check,
-                size: defaultSize,
+                size: context.icon(5),
                 color: ThemeData(
                   colorScheme: ColorScheme.fromSeed(
                     seedColor: color,

@@ -2,7 +2,7 @@ import 'package:donkiliw/l10n/app_localizations.dart';
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 import 'package:donkiliw/widgets/empty_content_widget.dart';
 
 class FutureBuilderWrapper<T> extends StatelessWidget {
@@ -26,8 +26,6 @@ class FutureBuilderWrapper<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    SizeConfig.init(context);
-    final defaultSize = SizeConfig.defaultSize;
     final colorScheme = Theme.of(context).colorScheme;
 
     return FutureBuilder<T>(
@@ -44,11 +42,11 @@ class FutureBuilderWrapper<T> extends StatelessWidget {
                   ),
                 ),
                 if (!dense) ...[
-                  SizedBox(height: defaultSize * 0.5),
+                  SizedBox(height: context.space(2.5)),
                   Text(
                     loadingText ?? l10n.loadingText,
                     style: GoogleFonts.notoSans().copyWith(
-                      fontSize: defaultSize * 0.75,
+                      fontSize: context.font(14.25),
                       fontWeight: FontWeight.w500,
                       color: colorScheme.onSurface.withAlpha(245),
                     ),
@@ -62,11 +60,11 @@ class FutureBuilderWrapper<T> extends StatelessWidget {
         if (snapshot.hasError) {
           return Center(
             child: Padding(
-              padding: EdgeInsets.all(defaultSize),
+              padding: EdgeInsets.all(context.space(5)),
               child: Text(
                 errorText ?? l10n.errorText,
                 style: GoogleFonts.notoSans().copyWith(
-                  fontSize: defaultSize * 0.75,
+                  fontSize: context.font(14.25),
                   fontWeight: FontWeight.w500,
                   color: colorScheme.error,
                 ),

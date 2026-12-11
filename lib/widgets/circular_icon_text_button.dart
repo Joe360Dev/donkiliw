@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 
 class CircularIconTextButton extends StatelessWidget {
   const CircularIconTextButton({
@@ -14,19 +14,17 @@ class CircularIconTextButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    SizeConfig.init(context);
-    final defaultSize = SizeConfig.defaultSize;
     final colorScheme = Theme.of(context).colorScheme;
 
     return InkWell(
       onTap: onPressed,
       borderRadius: BorderRadius.circular(
-        defaultSize,
+        context.radius(5),
       ),
       child: Padding(
         padding: EdgeInsets.symmetric(
-          vertical: defaultSize * .5,
-          horizontal: defaultSize,
+          vertical: context.space(2.5),
+          horizontal: context.space(5),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -34,13 +32,13 @@ class CircularIconTextButton extends StatelessWidget {
             Icon(
               icon,
               color: colorScheme.primary,
-              size: defaultSize * 2,
+              size: context.icon(10),
             ),
-            SizedBox(height: defaultSize * .25),
+            SizedBox(height: context.space(1.25)),
             Text(
               title,
               style: TextStyle(
-                fontSize: defaultSize * .75,
+                fontSize: context.font(14.25),
               ),
             ),
           ],

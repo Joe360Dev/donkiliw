@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:donkiliw/l10n/app_localizations.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 
 class ExpandableText extends StatefulWidget {
   final String? text;
@@ -25,8 +25,6 @@ class _ExpandableTextState extends State<ExpandableText> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    SizeConfig.init(context);
-    final defaultSize = SizeConfig.defaultSize;
     final colorScheme = Theme.of(context).colorScheme;
     final text = (widget.text != null && widget.text!.isNotEmpty)
         ? widget.text!
@@ -46,7 +44,7 @@ class _ExpandableTextState extends State<ExpandableText> {
           overflow: _isExpanded ? null : TextOverflow.ellipsis,
           style: widget.style ??
               GoogleFonts.notoSans().copyWith(
-                fontSize: defaultSize * 0.75,
+                fontSize: context.font(14.25),
                 color: widget.text == null
                     ? colorScheme.onSurface.withAlpha(150)
                     : colorScheme.onSurface,
@@ -58,12 +56,12 @@ class _ExpandableTextState extends State<ExpandableText> {
             child: Container(
               alignment: Alignment.centerRight,
               padding: EdgeInsets.only(
-                top: defaultSize * 0.25,
+                top: context.space(1.25),
               ),
               child: Text(
                 _isExpanded ? l10n.seeLess : l10n.seeMore,
                 style: GoogleFonts.notoSans().copyWith(
-                  fontSize: defaultSize * 0.7,
+                  fontSize: context.font(13.3),
                   color: colorScheme.primary,
                   fontWeight: FontWeight.w600,
                 ),
@@ -75,7 +73,7 @@ class _ExpandableTextState extends State<ExpandableText> {
   }
 
   bool _hasTextOverflow(String text, TextStyle? style, int maxLines) {
-    final vw = SizeConfig.vw;
+    final vw = context.vw;
     final textPainter = TextPainter(
       text: TextSpan(text: text, style: style),
       maxLines: maxLines,

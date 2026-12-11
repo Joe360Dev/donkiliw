@@ -4,6 +4,7 @@ import 'package:donkiliw/pages/appearence_setting_page.dart';
 import 'package:donkiliw/pages/favorites_page.dart';
 import 'package:donkiliw/pages/hymn_book_page.dart';
 import 'package:donkiliw/pages/hymn_page.dart';
+import 'package:donkiliw/pages/language_books_page.dart';
 import 'package:donkiliw/pages/language_setting_page.dart';
 import 'package:donkiliw/pages/manage_collection_page.dart';
 import 'package:donkiliw/pages/search_page.dart';
@@ -44,6 +45,16 @@ class PageRouter {
           return HymnBookPage(
             hymnBookId: args['hymnBookId'],
             title: args['title'],
+          );
+        },
+      );
+    } else if (settings.name == LanguageBooksPage.routeName) {
+      final args = settings.arguments as Map<String, dynamic>;
+      return MaterialPageRoute(
+        builder: (_) {
+          return LanguageBooksPage(
+            language: args['language'],
+            hymnBooks: args['hymnBooks'],
           );
         },
       );

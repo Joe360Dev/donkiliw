@@ -9,12 +9,20 @@ import 'package:toastification/toastification.dart';
 import 'package:upgrader/upgrader.dart';
 import 'package:flutter/services.dart';
 import 'package:donkiliw/l10n/app_localizations.dart';
+import 'package:donkiliw/utils/fallback_localizations.dart';
+import 'package:donkiliw/utils/size_x.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  SystemChrome.setPreferredOrientations([
-    DeviceOrientation.portraitUp,
-  ]);
+  // Phones stay in portrait; tablets and desktops may rotate freely.
+  final view = WidgetsBinding.instance.platformDispatcher.views.first;
+  final shortestSide =
+      (view.physicalSize / view.devicePixelRatio).shortestSide;
+  if (shortestSide < SizeX.tabletMinSide) {
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+    ]);
+  }
   runApp(const MyApp());
 }
 
@@ -57,7 +65,17 @@ class MyApp extends StatelessWidget {
                 GlobalMaterialLocalizations.delegate,
                 GlobalWidgetsLocalizations.delegate,
                 GlobalCupertinoLocalizations.delegate,
+                FallbackMaterialLocalizationsDelegate(),
+                FallbackCupertinoLocalizationsDelegate(),
               ],
+              // Cap the user's text scale so large display zoom can't
+              // overflow fixed-size rows (see SizeX.maxUserTextScale).
+              builder: (context, child) => MediaQuery(
+                data: MediaQuery.of(context).copyWith(
+                  textScaler: context.appTextScaler,
+                ),
+                child: child!,
+              ),
               routes: PageRouter.routes,
               onGenerateRoute: PageRouter.onGenerateRoute,
               home: UpgradeAlert(
@@ -65,7 +83,6 @@ class MyApp extends StatelessWidget {
                   countryCode: locale.countryCode,
                   languageCode: locale.languageCode,
                   debugLogging: false,
-                  debugDisplayAlways: true, // Forces dialog
                 ),
                 child: const MainPage(),
               ),

@@ -1,9 +1,11 @@
+import 'dart:async';
+
 import 'package:donkiliw/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:donkiliw/models/hymn.dart';
 import 'package:donkiliw/utils/database_helper.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 import 'package:donkiliw/widgets/future_builder_wrapper.dart';
 import 'package:donkiliw/widgets/hymn_list_tile.dart';
 import 'package:donkiliw/widgets/hymn_actions_bottom_sheet.dart';
@@ -25,6 +27,8 @@ class _SearchPageState extends State<SearchPage> {
   late Future<Map<String, List<Hymn>>> _searchResultsFuture;
   final TextEditingController _searchController = TextEditingController();
   final ValueNotifier<int?> _resultCount = ValueNotifier(null);
+  Timer? _debounce;
+  int _searchId = 0;
 
   @override
   void initState() {
@@ -34,22 +38,32 @@ class _SearchPageState extends State<SearchPage> {
   }
 
   Future<Map<String, List<Hymn>>> _searchHymns(String query) async {
+    final searchId = ++_searchId;
     final dbHelper = DatabaseHelper();
     final searchResults = await dbHelper.searchHymns(query);
-    int count = 0;
-    searchResults.forEach((key, hl) => count += hl.length);
-    _resultCount.value = count;
+    // A slower, older search must not overwrite the count of a newer one.
+    if (searchId == _searchId && mounted) {
+      int count = 0;
+      searchResults.forEach((key, hl) => count += hl.length);
+      _resultCount.value = count;
+    }
     return searchResults;
   }
 
   void _onSearchChanged(String value) {
-    setState(() {
-      _searchResultsFuture = _searchHymns(value);
+    // Wait for a short pause in typing instead of querying on every key.
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 250), () {
+      if (!mounted) return;
+      setState(() {
+        _searchResultsFuture = _searchHymns(value);
+      });
     });
   }
 
   @override
   void dispose() {
+    _debounce?.cancel();
     _searchController.dispose();
     _resultCount.dispose();
     super.dispose();
@@ -59,8 +73,6 @@ class _SearchPageState extends State<SearchPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    SizeConfig.init(context);
-    final defaultSize = SizeConfig.defaultSize;
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final specialChars = ['ɛ', 'ɔ', 'ŋ', 'ɲ'];
@@ -80,7 +92,7 @@ class _SearchPageState extends State<SearchPage> {
           textCapitalization: TextCapitalization.none,
           padding: WidgetStatePropertyAll(
             EdgeInsets.only(
-              left: defaultSize * .25,
+              left: context.space(1.25),
             ),
           ),
           backgroundColor: WidgetStatePropertyAll(
@@ -88,13 +100,13 @@ class _SearchPageState extends State<SearchPage> {
           ),
           textStyle: WidgetStatePropertyAll(
             GoogleFonts.notoSans().copyWith(
-              fontSize: defaultSize * 0.8,
+              fontSize: context.font(15.2),
               fontWeight: FontWeight.w500,
               color: colorScheme.onPrimary,
             ),
           ),
           constraints: BoxConstraints(
-            maxHeight: defaultSize * 2,
+            maxHeight: context.space(10),
           ),
           trailing: [
             IconButton(
@@ -107,14 +119,14 @@ class _SearchPageState extends State<SearchPage> {
               icon: Icon(
                 Icons.clear,
                 color: colorScheme.onPrimary,
-                size: defaultSize * 0.9,
+                size: context.icon(4.5),
               ),
             ),
           ],
           shape: WidgetStatePropertyAll(
             RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(
-                defaultSize * 0.25,
+                context.radius(1.25),
               ),
             ),
           ),
@@ -123,7 +135,7 @@ class _SearchPageState extends State<SearchPage> {
         ),
         bottom: PreferredSize(
           preferredSize: Size.fromHeight(
-            defaultSize * 3,
+            context.space(15),
           ),
           child: Container(
             width: double.infinity,
@@ -132,13 +144,13 @@ class _SearchPageState extends State<SearchPage> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 SizedBox(
-                  height: defaultSize * 2,
+                  height: context.space(10),
                   child: ListView.builder(
                     shrinkWrap: true,
                     itemCount: specialChars.length,
                     scrollDirection: Axis.horizontal,
                     padding: EdgeInsets.symmetric(
-                      vertical: defaultSize * .25,
+                      vertical: context.space(1.25),
                     ),
                     itemBuilder: (_, index) {
                       final char = specialChars[index];
@@ -150,18 +162,18 @@ class _SearchPageState extends State<SearchPage> {
                           padding: EdgeInsets.zero,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(
-                              defaultSize * .25,
+                              context.radius(1.25),
                             ),
                           ),
                         ),
                         child: Container(
                           padding: EdgeInsets.symmetric(
-                            horizontal: defaultSize,
+                            horizontal: context.space(5),
                           ),
                           child: Text(
                             char,
                             style: GoogleFonts.notoSans().copyWith(
-                              fontSize: defaultSize,
+                              fontSize: context.font(19),
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -176,7 +188,7 @@ class _SearchPageState extends State<SearchPage> {
                     return Text(
                       l10n.countResult(value ?? 0),
                       style: GoogleFonts.notoSans().copyWith(
-                        fontSize: defaultSize * 0.8,
+                        fontSize: context.font(15.2),
                         fontWeight: FontWeight.w500,
                       ),
                     );
@@ -193,26 +205,26 @@ class _SearchPageState extends State<SearchPage> {
             },
             style: ButtonStyle(
               padding: WidgetStatePropertyAll(EdgeInsets.symmetric(
-                horizontal: defaultSize * .15,
+                horizontal: context.space(0.75),
               )),
             ),
             child: Text(
               l10n.cancel,
               style: GoogleFonts.notoSans().copyWith(
-                fontSize: defaultSize * 0.75,
+                fontSize: context.font(14.25),
                 fontWeight: FontWeight.w500,
                 color: colorScheme.onPrimary,
               ),
             ),
           ),
-          SizedBox(width: defaultSize * .5),
+          SizedBox(width: context.space(2.5)),
         ],
       ),
       body: FutureBuilderWrapper<Map<String, List<Hymn>>>(
         future: _searchResultsFuture,
         builder: (searchResults) {
           return ListView.builder(
-            padding: EdgeInsets.all(defaultSize * 0.5),
+            padding: EdgeInsets.all(context.space(2.5)),
             itemCount: searchResults.length,
             itemBuilder: (context, index) {
               final bookName = searchResults.keys.toList()[index];
@@ -221,12 +233,12 @@ class _SearchPageState extends State<SearchPage> {
                 children: [
                   Padding(
                     padding: EdgeInsets.only(
-                      bottom: defaultSize * .25,
+                      bottom: context.space(1.25),
                     ),
                     child: Text(
                       bookName,
                       style: textTheme.titleMedium!.copyWith(
-                        fontSize: defaultSize,
+                        fontSize: context.font(19),
                         fontWeight: FontWeight.bold,
                         color: colorScheme.primary,
                       ),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:donkiliw/models/hymn.dart';
 import 'package:donkiliw/models/section.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 import 'package:donkiliw/widgets/hymn_section_widget.dart';
 
 class HymBodyWidget extends StatelessWidget {
@@ -42,15 +42,14 @@ class HymBodyWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final defaultSize = SizeConfig.defaultSize;
     final sections = _buildSections(hymn, context);
 
     return ListView.builder(
       padding: EdgeInsets.only(
-        top: defaultSize * .5,
-        left: defaultSize,
-        right: defaultSize * .5,
-        bottom: defaultSize * 2,
+        top: context.space(2.5),
+        left: context.space(5),
+        right: context.space(2.5),
+        bottom: context.space(10),
       ),
       itemCount: sections.length,
       itemBuilder: (context, sectionIndex) {

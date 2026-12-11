@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:donkiliw/models/hymn.dart';
 import 'package:donkiliw/utils/database_helper.dart';
-import 'package:donkiliw/utils/size_config.dart';
+import 'package:donkiliw/utils/size_x.dart';
 import 'package:donkiliw/widgets/future_builder_wrapper.dart';
 import 'package:donkiliw/widgets/hymn_list_tile.dart';
 import 'package:donkiliw/widgets/hymn_actions_bottom_sheet.dart';
@@ -43,8 +43,6 @@ class _FavoritesPageState extends State<FavoritesPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    SizeConfig.init(context);
-    final defaultSize = SizeConfig.defaultSize;
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
@@ -54,7 +52,7 @@ class _FavoritesPageState extends State<FavoritesPage> {
           overflow: TextOverflow.ellipsis,
           style: GoogleFonts.notoSans(
             fontWeight: FontWeight.bold,
-            fontSize: defaultSize,
+            fontSize: context.font(19),
             textStyle: textTheme.titleMedium,
           ),
         ),
@@ -68,7 +66,7 @@ class _FavoritesPageState extends State<FavoritesPage> {
           return ListView.builder(
             itemCount: hymns.length,
             padding: EdgeInsets.symmetric(
-              horizontal: defaultSize * .25,
+              horizontal: context.space(1.25),
             ),
             itemBuilder: (_, index) {
               final hymn = hymns[index];

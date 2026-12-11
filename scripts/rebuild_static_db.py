@@ -38,6 +38,11 @@ HYMN_BOOKS = [
         'file': 'nii_dɔn_kana_dagi.json',
         'language': 'Dogon',
     },
+    {
+        'name': 'Lee Den',
+        'file': 'lee_den.json',
+        'language': 'Bomu',
+    },
 ]
 
 # Themes from thematics.dart
@@ -75,6 +80,34 @@ THEMATIC_MAPPINGS = {
     "Actes de Foi": [17, 61, 63, 74, 105, 131, 149, 155, 169, 181, 185, 205, 206, 207],
     "Esprit Saint": [55, 68, 81, 109, 125, 178, 185],
 }
+
+
+# Must match normalizeForSearch() in lib/utils/search_normalizer.dart.
+SEARCH_FOLD = {
+    'ε': 'ɛ', 'ↄ': 'ɔ', 'ɳ': 'ɲ', 'ı': 'i',
+    '’': "'", '‘': "'", '\u00a0': ' ',
+    'à': 'a', 'á': 'a', 'â': 'a', 'é': 'e', 'è': 'e', 'ê': 'e', 'ë': 'e',
+    'í': 'i', 'î': 'i', 'ï': 'i', 'ó': 'o', 'ô': 'o', 'ú': 'u', 'û': 'u', 'ç': 'c',
+    'а': 'a', 'е': 'e', 'о': 'o', 'к': 'k',
+}
+
+
+def normalize_for_search(text):
+    text = text.lower()
+    text = ''.join(SEARCH_FOLD.get(c, c) for c in text)
+    return re.sub(r'\s+', ' ', text).strip()
+
+
+def fill_search_text(cursor):
+    """One lower-cased, folded text per hymn so search is a single LIKE."""
+    rows = cursor.execute('''
+        SELECT h.id, h.title, h.first_line, h.other_reference,
+               (SELECT group_concat(p.content, ' ') FROM section s
+                JOIN phrase p ON p.section_id = s.id WHERE s.hymn_id = h.id)
+        FROM hymn h''').fetchall()
+    for hymn_id, *parts in rows:
+        text = normalize_for_search(' '.join(p for p in parts if p))
+        cursor.execute('UPDATE hymn SET search_text = ? WHERE id = ?', (text, hymn_id))
 
 
 def rebuild_db():
@@ -116,6 +149,7 @@ def rebuild_db():
             title TEXT NOT NULL,
             first_line TEXT,
             other_reference TEXT,
+            search_text TEXT,
             FOREIGN KEY (hymn_book_id) REFERENCES hymn_book(id)
         );
 
@@ -187,7 +221,8 @@ def rebuild_db():
                 if 'autrepassage' in raw_section:
                     other_reference = raw_section['autrepassage']
                     continue
-                if 'titre' in raw_section:
+                if 'titre' in raw_section and hymn_title == "Untitled":
+                    # First title is the hymn's; later ones head its parts.
                     hymn_title = raw_section['titre']
                 sections.append(raw_section)
 
@@ -278,7 +313,9 @@ def rebuild_db():
                         ''', (section_id, cleaned_p, phrase_seq, repeat_count))
                         phrase_seq += 1
 
+    fill_search_text(cursor)
     conn.commit()
+    cursor.execute('VACUUM')
     conn.close()
     print(f"Successfully rebuilt {DB_PATH}")
 
