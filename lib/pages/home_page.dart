@@ -9,7 +9,8 @@ import 'package:donkiliw/utils/database_helper.dart';
 import 'package:donkiliw/utils/size_x.dart';
 import 'package:donkiliw/widgets/dismissible_keyboard.dart';
 import 'package:donkiliw/widgets/future_builder_wrapper.dart';
-import 'package:donkiliw/widgets/hymn_book_tile.dart';
+import 'package:donkiliw/pages/language_books_page.dart';
+import 'package:donkiliw/widgets/hymn_book_grid.dart';
 import 'package:donkiliw/widgets/hymn_theme_card.dart';
 import 'package:donkiliw/l10n/app_localizations.dart';
 
@@ -119,66 +120,85 @@ class _HomePageState extends State<HomePage>
     );
   }
 
+  /// Books grouped by language, in the order the languages first appear.
+  Map<String, List<HymnBook>> _groupByLanguage(List<HymnBook> hymnBooks) {
+    final groups = <String, List<HymnBook>>{};
+    for (final book in hymnBooks) {
+      groups.putIfAbsent(book.language ?? '-', () => []).add(book);
+    }
+    return groups;
+  }
+
   Widget _buildHymnBooks(List<HymnBook> hymnBooks) {
     final l10n = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    final groups = _groupByLanguage(hymnBooks);
 
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
           padding: EdgeInsets.only(
             left: context.space(2.75),
           ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                l10n.exploreBooks,
-                style: GoogleFonts.notoSans(
-                  fontWeight: FontWeight.w600,
-                  color: colorScheme.onSurface,
-                  fontSize: context.font(19),
-                ),
-              ),
-            ],
+          child: Text(
+            l10n.exploreBooks,
+            style: GoogleFonts.notoSans(
+              fontWeight: FontWeight.w600,
+              color: colorScheme.onSurface,
+              fontSize: context.font(19),
+            ),
           ),
         ),
-        SizedBox(height: context.space(0.5)),
-        // Grows with the number of books instead of a fixed 3-row height.
-        // Phones keep 2 columns; tablets fit as many ~220 pt covers as the
-        // width allows (4 in portrait, 5 in landscape).
-        GridView(
-          shrinkWrap: true,
-          physics: NeverScrollableScrollPhysics(),
-          padding: EdgeInsets.symmetric(
-            horizontal: context.space(3.75),
-            vertical: context.space(2.5),
-          ),
-          gridDelegate: context.isTablet
-              ? SliverGridDelegateWithMaxCrossAxisExtent(
-                  maxCrossAxisExtent: 220,
-                  mainAxisSpacing: context.space(4),
-                  crossAxisSpacing: context.space(4),
-                  childAspectRatio: 2 / 1.95,
-                )
-              : SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: context.space(4),
-                  crossAxisSpacing: context.space(4),
-                  childAspectRatio: 2 / 1.95,
+        for (final entry in groups.entries) ...[
+          SizedBox(height: context.space(1.5)),
+          Padding(
+            padding: EdgeInsets.only(left: context.space(3.75)),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  '${entry.key} (${entry.value.length})',
+                  style: GoogleFonts.notoSans(
+                    fontWeight: FontWeight.w600,
+                    color: colorScheme.primary,
+                    fontSize: context.font(16.15),
+                  ),
                 ),
-          children: List.generate(
-            hymnBooks.length,
-            (index) {
-              final hymnBook = hymnBooks[index];
-              return HymnBookTile(
-                hymnBookId: hymnBook.id!,
-                title: hymnBook.name,
-                coverImagePath: hymnBook.coverImagePath,
-              );
-            },
+                TextButton(
+                  onPressed: () {
+                    Navigator.of(context).pushNamed(
+                      LanguageBooksPage.routeName,
+                      arguments: {
+                        'language': entry.key,
+                        'hymnBooks': entry.value,
+                      },
+                    );
+                  },
+                  child: Row(
+                    children: [
+                      Text(
+                        l10n.seeMore,
+                        style: textTheme.labelLarge!.copyWith(
+                          fontSize: textTheme.titleSmall!.fontSize,
+                          color: colorScheme.primary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(width: 5),
+                      Icon(
+                        Icons.arrow_forward_ios,
+                        size: textTheme.titleMedium!.fontSize,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
+          HymnBookRow(hymnBooks: entry.value),
+        ],
       ],
     );
   }
